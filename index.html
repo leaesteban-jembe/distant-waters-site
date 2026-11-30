@@ -2496,7 +2496,7 @@ if(TOUCH_AUDIO){ document.documentElement.classList.add('touchAudio'); if(/[?&]v
     $('#np').textContent=t[0]+' · '+t[1]+' · '+(t[2]||'titre à venir'); mstart=s[1]||0;
     if(s[0]!==deckG.url){ deckG.h.stop(); retune(deckG,s[0]); } else if(deckG.on&&deckG.wd&&mstart){ deckG.wd.seekTo(mstart*1000); mstart=0; }
     pb.classList.remove('nudge'); void pb.offsetWidth; pb.classList.add('nudge'); };
-  play=function(){ mobLoad(); };
+  play=function(){ /* clic sur le disque ou la barre : vrai lecture / pause */ if(deckG.on&&deckG.wd){ try{ deckG.wd.pause(); }catch(_){} return; } mobLoad(); if(deckG.wd&&!IOS){ try{ deckG.wd.play(); }catch(_){} } };
   deckSource=function(){ mobLoad(); };
   deckG.url=(TRK[R]&&TRK[R][TR]||[''])[0]; mstart=(TRK[R]&&TRK[R][TR]||[0,0])[1]||0; mobLoad(); io.observe(pb);
 
