@@ -1627,6 +1627,21 @@ img.sw-pieuvre.lino[data-old]{width:min(36.8vw,528px)!important;left:3%!importan
  img.sw-baudroie.lino[data-old],img.sw-pieuvre.lino[data-old]{width:70.5vw!important;left:4%!important}
  img.sw-meduse.lino[data-old],img.sw-baudroie.lino[data-old],img.sw-pieuvre.lino[data-old]{bottom:-90px!important}
 }
+
+/* linos par profondeur : hippocampe (surface) > coquillage > raie > requin > pieuvre > baudroie (abysses) */
+img.sw2-hippo.lino[data-old]{width:min(26vw,380px)!important;right:4%!important;left:auto!important;bottom:-190px!important;--r:-7deg;animation:lnFloat 12s ease-in-out -2s infinite!important}
+img.sw2-coq.lino[data-old]{width:min(41.6vw,608px)!important;left:3%!important;right:auto!important;bottom:-140px!important;--r:14deg;animation:lnFloat 11s ease-in-out infinite!important}
+img.sw2-raie.lino[data-old]{width:min(49.6vw,704px)!important;right:2%!important;left:auto!important;bottom:-160px!important;--r:12deg;animation:lnFloat 13s ease-in-out -4s infinite!important}
+img.sw2-requin.lino[data-old]{width:min(64vw,920px)!important;left:2%!important;right:auto!important;bottom:-150px!important;scale:-1 1!important;transform-origin:50% 50%!important;--r:-9deg;animation:lnFloat 15s ease-in-out -7s infinite!important}
+img.sw2-pieuvre.lino[data-old]{width:min(36.8vw,528px)!important;right:3%!important;left:auto!important;bottom:-170px!important;--r:-5deg;animation:lnFloat 12.5s ease-in-out -5s infinite!important}
+img.sw2-baudroie.lino[data-old]{width:min(35.2vw,512px)!important;left:3%!important;right:auto!important;bottom:-150px!important;--r:-6deg;animation:lnFloat 14s ease-in-out -9s infinite!important}
+@media (max-width:700px){
+ img.sw2-hippo.lino[data-old]{width:50vw!important;right:4%!important}
+ img.sw2-coq.lino[data-old],img.sw2-raie.lino[data-old]{width:73.8vw!important}
+ img.sw2-requin.lino[data-old]{width:77.1vw!important}
+ img.sw2-pieuvre.lino[data-old],img.sw2-baudroie.lino[data-old]{width:70.5vw!important}
+ img[class*="sw2-"].lino[data-old]{bottom:-90px!important}
+}
 </style>
 </head>
 <body>
@@ -1682,7 +1697,7 @@ img.sw-pieuvre.lino[data-old]{width:min(36.8vw,528px)!important;left:3%!importan
 
 <!-- 2 MANIFESTE -->
 <section class="palier" id="manifeste" data-depth="20" data-name="Manifeste">
- <img class="lino lA sw-coq" src="img/lino/coquillage_c.webp" data-old="img/jelly.svg" alt="">
+ <img class="lino sw2-hippo" src="img/lino/hippocampe_c.webp" data-old="none" alt="">
  <div class="wrap">
   <div class="kicker">– 20 M · LAGON</div>
   <div class="man-grid">
@@ -1715,7 +1730,7 @@ img.sw-pieuvre.lino[data-old]{width:min(36.8vw,528px)!important;left:3%!importan
   <p class="chapo reveal">Cinq passionné·es réunis par une même envie : sortir des sentiers battus et faire découvrir des artistes émergents.</p>
   <div class="crew" id="crew" data-note><span class="note-pin" style="left:auto;right:0"><b>PORTRAITS QUI FLOTTENT</b>Chacun dérive à sa vitesse. Clic ou toucher : la fiche s'ouvre. Les photos gardent leur lumière dorée.</span></div>
  </div>
-<img class="lino sw-meduse" src="img/lino/meduse_c.webp" data-old="none" alt="">
+<img class="lino sw2-coq" src="img/lino/coquillage_c.webp" data-old="none" alt="">
 </section>
 
 <!-- 3b A BORD -->
@@ -1728,7 +1743,7 @@ img.sw-pieuvre.lino[data-old]{width:min(36.8vw,528px)!important;left:3%!importan
   <div class="abNames reveal"><span>Mari.te</span><span>Vass</span><span>Alex</span><span>Marco</span><span>Akaj</span><span>Anah &amp; Lumiere</span><span>Desin</span><span>UuU</span><span>Gnarly J</span><span>Juani</span><span>Ethel</span><span>Rubi</span><span>Vincent Allix</span><span>Richer</span><span>La Gugga</span><span>Leef</span><span>Boréal</span><span>Manipulate</span><span>FA7</span><span>Soulbirde</span><span>Luje</span><span>Brume</span><span>Theovar</span><span>Luttoni</span><span>Emi Ömar</span><span>Jorge Escribano</span><span>Gwenn</span><span>Piedcheveu</span><span>Sibil</span></div>
   
  </div>
-<img class="lino lB sw-raie" src="img/lino/raie_c.webp" data-old="img/octo.svg" alt="">
+<img class="lino sw2-raie" src="img/lino/raie_c.webp" data-old="none" alt="">
 </section>
 
 <!-- 4 SOIREES -->
@@ -1794,7 +1809,7 @@ img.sw-pieuvre.lino[data-old]{width:min(36.8vw,528px)!important;left:3%!importan
   </div>
   <div class="mixes reveal"><div class="kicker" style="margin-bottom:14px">UN MIX PAR RÉSIDENT·E</div><div class="mixRow" id="mixRow"></div></div>
  </div>
-<img class="lino sw-baudroie" src="img/lino/baudroie_c.webp" data-old="none" alt="">
+<img class="lino sw2-requin" src="img/lino/requin_c.webp" data-old="none" alt="">
 </section>
 
 <!-- 5b SEACAST -->
@@ -1814,7 +1829,7 @@ img.sw-pieuvre.lino[data-old]{width:min(36.8vw,528px)!important;left:3%!importan
    <a class="slMore" href="https://soundcloud.com/distantwaters/sets/seacast-serie" target="_blank" rel="noopener">Tous les épisodes sur SoundCloud ↗</a>
   </div>
  </div>
-<img class="lino lC sw-requin" src="img/lino/requin_c.webp" data-old="img/whale.svg" alt="">
+<img class="lino sw2-pieuvre" src="img/lino/pieuvre_c.webp" data-old="none" alt="">
 </section>
 
 <!-- 5c INSPIRATIONS -->
@@ -1826,7 +1841,7 @@ img.sw-pieuvre.lino[data-old]{width:min(36.8vw,528px)!important;left:3%!importan
   <div class="insHint reveal" id="insHint">↻ SURVOLEZ UNE PLANCHE POUR LA RETOURNER</div>
   <div class="insPlates reveal" id="inspi"></div>
  </div>
-<img class="lino sw-pieuvre" src="img/lino/pieuvre_c.webp" data-old="none" alt="">
+<img class="lino sw2-baudroie" src="img/lino/baudroie_c.webp" data-old="none" alt="">
 </section>
 
 <!-- 6 CONTACT -->
