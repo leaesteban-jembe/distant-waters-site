@@ -1562,8 +1562,7 @@ img.lino[data-hide]{display:none!important}
 .hpLino[data-old]{filter:none!important;opacity:.45!important;width:34%!important;right:-2%!important;top:-8%!important}
 html.nolino .hpLino{filter:brightness(0) saturate(100%) invert(31%) sepia(52%) saturate(1200%) hue-rotate(198deg)!important}
 html.nolino img.lino[data-hide]{display:block!important}
-.insF::after{content:"";position:absolute;inset:0;background:url(img/lino/papier.jpg) center/cover;mix-blend-mode:multiply;opacity:.28;pointer-events:none;z-index:0}
-.insF>*{position:relative;z-index:1}
+.insF{background-image:radial-gradient(circle at 18% 22%,rgba(150,110,40,.07),transparent 30%),radial-gradient(circle at 82% 78%,rgba(150,110,40,.09),transparent 34%),radial-gradient(circle at 70% 15%,rgba(150,110,40,.05),transparent 20%),linear-gradient(rgba(239,230,207,.74),rgba(239,230,207,.74)),url(img/lino/papier.jpg);background-size:auto,auto,auto,auto,cover;background-position:center}
 #contact{position:relative}
 .lnToggle{position:fixed;left:14px;bottom:14px;z-index:9999;font:700 12px/1 system-ui,sans-serif;background:#F3F0DF;color:#0A1030;border:0;border-radius:999px;padding:11px 15px;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer}
 @media (max-width:700px){ .lnToggle{bottom:76px} .hpLino[data-old]{width:46%!important} }
