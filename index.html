@@ -1555,6 +1555,79 @@ footer .socials a{text-decoration:none;border-bottom:1px solid rgba(242,238,227,
  .insTune{justify-content:flex-start;margin-top:10px;padding-top:8px;font-size:13px}
  .insTurn{right:10px;bottom:10px;width:30px;height:30px}
 }
+
+/* ===== PROTO LINOS (posées à quelques endroits seulement) ===== */
+img.lino[data-old]{filter:none!important}
+img.lino[data-hide]{display:none!important}
+.hpLino[data-old]{filter:none!important;opacity:.45!important;width:34%!important;right:-2%!important;top:-8%!important}
+html.nolino .hpLino{filter:brightness(0) saturate(100%) invert(31%) sepia(52%) saturate(1200%) hue-rotate(198deg)!important}
+html.nolino img.lino[data-hide]{display:block!important}
+.insF::after{content:"";position:absolute;inset:0;background:url(img/lino/papier.jpg) center/cover;mix-blend-mode:multiply;opacity:.28;pointer-events:none;z-index:0}
+.insF>*{position:relative;z-index:1}
+#contact{position:relative}
+.lnToggle{position:fixed;left:14px;bottom:14px;z-index:9999;font:700 12px/1 system-ui,sans-serif;background:#F3F0DF;color:#0A1030;border:0;border-radius:999px;padding:11px 15px;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer}
+@media (max-width:700px){ .lnToggle{bottom:76px} .hpLino[data-old]{width:46%!important} }
+html.nolino #contact::after,html.nolino .insF::after,html.nolino html:not(.nolino) .insPl .insRond img.an{opacity:.78!important;filter:contrast(1.15)!important;transform:none!important;mix-blend-mode:multiply!important}
+html:not(.nolino) .insRond .an.c{display:none!important}
+
+/* tailles + animations naturelles */
+img.lino[data-old]{scale:1.6;transform-origin:right bottom;opacity:.55!important}
+@media (max-width:700px){ img.lino[data-old]{scale:1.3} }
+@keyframes swRequin{0%{translate:-60px 0;rotate:-1deg}25%{translate:-20px -6px;rotate:.5deg}50%{translate:30px 0;rotate:-.5deg}75%{translate:0 6px;rotate:1deg}100%{translate:-60px 0;rotate:-1deg}}
+@keyframes swRaie{0%{translate:0 0;rotate:-3deg;scale:1 1}25%{scale:1 .9}50%{translate:-40px -18px;rotate:2deg;scale:1 1}75%{scale:1 .92}100%{translate:0 0;rotate:-3deg;scale:1 1}}
+@keyframes swCoq{0%,100%{rotate:-4deg;translate:0 0}50%{rotate:3deg;translate:10px -3px}}
+img.sw-requin[data-old]{animation:swRequin 16s ease-in-out infinite}
+img.sw-coq[data-old]{animation:swCoq 9s ease-in-out infinite;transform-origin:50% 90%}
+.hpLino.sw-raie[data-old]{animation:swRaie 11s ease-in-out infinite!important}
+img.sw-raie.lino[data-old]{animation:swRaieL 12s ease-in-out infinite}
+@keyframes swRaieL{0%{translate:0 0;rotate:-3deg;scale:1.6 1.6}25%{scale:1.6 1.45}50%{translate:-50px -22px;rotate:2deg;scale:1.6 1.6}75%{scale:1.6 1.48}100%{translate:0 0;rotate:-3deg;scale:1.6 1.6}}
+@media (max-width:700px){ @keyframes swRaieL{0%,100%{translate:0 0;rotate:-3deg;scale:1.3 1.3}50%{translate:-30px -14px;rotate:2deg;scale:1.3 1.18}} }
+@media (prefers-reduced-motion:reduce){ img.lino[data-old],.hpLino[data-old]{animation:none!important} }
+img.sw-raie.lino[data-old]{transform-origin:left bottom;left:3%!important;right:auto!important}
+@media (max-width:700px){ img.sw-raie.lino[data-old]{left:4%!important} }
+img.lino[data-old]{-webkit-mask-image:none!important;mask-image:none!important}
+
+img[data-anim].lnHidden,.hpLino.sw-raie.lnHidden[data-old],img.lino.lnHidden[data-old]{visibility:hidden!important;animation:none!important}
+canvas.lnCv{position:absolute;pointer-events:none;z-index:-1}
+@keyframes cvDriftR{0%,100%{translate:-50px 0}50%{translate:40px -8px}}
+@keyframes cvDriftRaie{0%,100%{translate:0 0;rotate:-2deg}50%{translate:-36px -16px;rotate:2deg}}
+@keyframes cvRock{0%,100%{rotate:-3deg}50%{rotate:2.5deg}}
+canvas.cv-requin{animation:none}
+canvas.cv-raie{animation:none}
+canvas.cv-coq{animation:cvRock 8s ease-in-out infinite;transform-origin:50% 85%}
+@media (prefers-reduced-motion:reduce){canvas.lnCv{animation:none}}
+img.sw-coq.lino[data-old]{scale:1.1}
+@media (max-width:700px){img.sw-coq.lino[data-old]{scale:1}}
+canvas.lnCv{mix-blend-mode:normal}
+canvas.lnCv.hpCv{mix-blend-mode:multiply}
+.hpLino[data-hide]{display:none!important}
+html.nolino .hpLino[data-hide]{display:block!important}
+img.sw-requin.lino[data-old],img.sw-raie.lino[data-old]{scale:2.2}
+@media (max-width:700px){img.sw-requin.lino[data-old],img.sw-raie.lino[data-old]{scale:1.7}}
+
+/* v8 : linos simplement posées aux places des anciens dessins */
+img.lino[data-old]{scale:1!important;translate:none!important;rotate:none!important;opacity:.62!important;mix-blend-mode:screen;filter:none!important;z-index:-1!important;height:auto!important;max-width:none!important;top:auto!important}
+section.palier:has(> img.lino[data-old]){isolation:isolate}
+img.sw-coq.lino[data-old]{width:min(41.6vw,608px)!important;right:3%!important;left:auto!important;bottom:-140px!important;--r:-16deg;animation:lnFloat 11s ease-in-out infinite!important}
+img.sw-raie.lino[data-old]{width:min(49.6vw,704px)!important;right:2%!important;left:auto!important;bottom:-160px!important;--r:12deg;animation:lnFloat 13s ease-in-out -4s infinite!important}
+img.sw-requin.lino[data-old]{width:min(64vw,920px)!important;right:2%!important;left:auto!important;bottom:-150px!important;--r:-9deg;animation:lnFloat 15s ease-in-out -7s infinite!important}
+@keyframes lnFloat{0%,100%{transform:translate(0,0) rotate(var(--r))}25%{transform:translate(-10px,-14px) rotate(calc(var(--r) + 2deg))}50%{transform:translate(6px,-22px) rotate(calc(var(--r) - 1deg))}75%{transform:translate(12px,-8px) rotate(calc(var(--r) + 1.5deg))}}
+@media (max-width:700px){
+ img.sw-coq.lino[data-old]{width:73.8vw!important;right:4%!important}
+ img.sw-raie.lino[data-old]{width:73.8vw!important;right:4%!important;left:auto!important}
+ img.sw-requin.lino[data-old]{width:77.1vw!important;right:2%!important;left:auto!important}
+}
+@media (max-width:700px){img.sw-coq.lino[data-old],img.sw-raie.lino[data-old],img.sw-requin.lino[data-old]{bottom:-90px!important}}
+@media (prefers-reduced-motion:reduce){img.lino[data-old]{animation:none!important;transform:rotate(var(--r))!important}}
+
+img.sw-meduse.lino[data-old]{width:min(24vw,352px)!important;left:4%!important;right:auto!important;bottom:-200px!important;--r:8deg;animation:lnFloat 12s ease-in-out -2s infinite!important}
+img.sw-baudroie.lino[data-old]{width:min(35.2vw,512px)!important;left:3%!important;right:auto!important;bottom:-150px!important;--r:-6deg;animation:lnFloat 14s ease-in-out -9s infinite!important}
+img.sw-pieuvre.lino[data-old]{width:min(36.8vw,528px)!important;left:3%!important;right:auto!important;bottom:-170px!important;--r:5deg;animation:lnFloat 12.5s ease-in-out -5s infinite!important}
+@media (max-width:700px){
+ img.sw-meduse.lino[data-old]{width:50.8vw!important;left:4%!important}
+ img.sw-baudroie.lino[data-old],img.sw-pieuvre.lino[data-old]{width:70.5vw!important;left:4%!important}
+ img.sw-meduse.lino[data-old],img.sw-baudroie.lino[data-old],img.sw-pieuvre.lino[data-old]{bottom:-90px!important}
+}
 </style>
 </head>
 <body>
@@ -1599,7 +1672,7 @@ footer .socials a{text-decoration:none;border-bottom:1px solid rgba(242,238,227,
    <div class="heroActs reveal"><a class="btn hA1" href="#son">▶ Écouter</a><button class="btn hA2" data-book>Booker</button><a class="btn hA3" href="kit.html">Kit presse ↓</a></div>
   </div>
   <div class="heroPhoto reveal" id="fp">
-   <img class="hpLino" src="img/jelly.svg" alt="" aria-hidden="true">
+   <img class="hpLino" data-hide="1" src="img/lino/raie.webp" data-old="img/jelly.svg" alt="" aria-hidden="true">
    <div class="hpBack" aria-hidden="true"></div>
    <div class="hpBlob"><img fetchpriority="high" decoding="async" src="img/groupe.webp" alt="L'équipage de Distant Waters sous le Serpent d'océan, Saint-Brevin"><span class="hpCaus" aria-hidden="true"></span><span class="hpShine" aria-hidden="true"></span></div>
    <i class="hpB b1"></i><i class="hpB b2"></i><i class="hpB b3"></i><i class="hpB b4"></i>
@@ -1610,7 +1683,7 @@ footer .socials a{text-decoration:none;border-bottom:1px solid rgba(242,238,227,
 
 <!-- 2 MANIFESTE -->
 <section class="palier" id="manifeste" data-depth="20" data-name="Manifeste">
- <img class="lino lA" src="img/jelly.svg" alt="">
+ <img class="lino lA sw-coq" src="img/lino/coquillage_c.webp" data-old="img/jelly.svg" alt="">
  <div class="wrap">
   <div class="kicker">– 20 M · LAGON</div>
   <div class="man-grid">
@@ -1625,7 +1698,7 @@ footer .socials a{text-decoration:none;border-bottom:1px solid rgba(242,238,227,
      <p>Nos décors sont fabriqués à la main, à partir de matériaux récupérés et upcyclés. Nous défendons des fêtes inclusives, bienveillantes et ouvertes à toutes et tous, où la curiosité l'emporte sur l'entre-soi.</p>
     </div>
    </div>
-   <div class="lamp reveal" id="lamp" data-note><img loading="lazy" decoding="async" src="img/lino.webp" alt="Linogravure du collectif"><div class="veil"></div><div class="cap"><b>PROMENEZ LA LAMPE</b><p>Nos décors sont fabriqués à la main, en matériaux récupérés et upcyclés.</p></div><span class="note-pin"><b>LAMPE TORCHE</b>Déplacez la souris ou le doigt : le dessin se révèle comme en plongée de nuit.</span></div>
+   <div class="lamp reveal" id="lamp" data-note><img loading="lazy" decoding="async" src="img/lino/lampe.webp" data-old="img/lino.webp" alt="Linogravure du collectif"><div class="veil"></div><div class="cap"><b>PROMENEZ LA LAMPE</b><p>Nos décors sont fabriqués à la main, en matériaux récupérés et upcyclés.</p></div><span class="note-pin"><b>LAMPE TORCHE</b>Déplacez la souris ou le doigt : le dessin se révèle comme en plongée de nuit.</span></div>
   </div>
   <div class="echoBand" id="echoBand" data-note><span class="note-pin"><b>ÉCHOS SONAR</b>Chaque date est un écho : le point s'allume et envoie ses ondes quand on l'atteint, le texte sort du flou. Bande sombre pleine largeur, comme une zone d'ombre qu'on traverse.</span>
    <div class="ebIn"><div class="ebHead"><div class="kicker">ÉCHOS · NOTRE HISTOIRE</div><h3>Ce que le sonar a capté depuis 2020.</h3></div>
@@ -1636,13 +1709,14 @@ footer .socials a{text-decoration:none;border-bottom:1px solid rgba(242,238,227,
 
 <!-- 3 EQUIPAGE -->
 <section class="palier dark" id="equipage" data-depth="80" data-name="Équipage">
- <img class="lino lB" src="img/octo.svg" alt="">
+ 
  <div class="wrap">
   <div class="kicker">– 80 M · RÉCIF</div>
   <h2 class="words">L'équipage</h2>
   <p class="chapo reveal">Cinq passionné·es réunis par une même envie : sortir des sentiers battus et faire découvrir des artistes émergents.</p>
   <div class="crew" id="crew" data-note><span class="note-pin" style="left:auto;right:0"><b>PORTRAITS QUI FLOTTENT</b>Chacun dérive à sa vitesse. Clic ou toucher : la fiche s'ouvre. Les photos gardent leur lumière dorée.</span></div>
  </div>
+<img class="lino sw-meduse" src="img/lino/meduse_c.webp" data-old="none" alt="">
 </section>
 
 <!-- 3b A BORD -->
@@ -1655,11 +1729,12 @@ footer .socials a{text-decoration:none;border-bottom:1px solid rgba(242,238,227,
   <div class="abNames reveal"><span>Mari.te</span><span>Vass</span><span>Alex</span><span>Marco</span><span>Akaj</span><span>Anah &amp; Lumiere</span><span>Desin</span><span>UuU</span><span>Gnarly J</span><span>Juani</span><span>Ethel</span><span>Rubi</span><span>Vincent Allix</span><span>Richer</span><span>La Gugga</span><span>Leef</span><span>Boréal</span><span>Manipulate</span><span>FA7</span><span>Soulbirde</span><span>Luje</span><span>Brume</span><span>Theovar</span><span>Luttoni</span><span>Emi Ömar</span><span>Jorge Escribano</span><span>Gwenn</span><span>Piedcheveu</span><span>Sibil</span></div>
   
  </div>
+<img class="lino lB sw-raie" src="img/lino/raie_c.webp" data-old="img/octo.svg" alt="">
 </section>
 
 <!-- 4 SOIREES -->
 <section class="palier dark" id="soirees" data-depth="200" data-name="Soirées">
- <img class="lino lC" src="img/whale.svg" alt="">
+ 
  <div class="wrap">
   <div class="kicker">– 200 M · RÉCIF PROFOND</div>
   <div class="soiTop"><div class="soiHead">
@@ -1696,7 +1771,7 @@ footer .socials a{text-decoration:none;border-bottom:1px solid rgba(242,238,227,
 
 <!-- 5 LE SON -->
 <section class="palier dark" id="son" data-depth="1000" data-name="Le son">
- <img decoding="async" class="lino lD" src="img/abysse.svg" alt="">
+ <img decoding="async" class="lino lD" data-hide="1" src="img/lino/raie_c.webp" data-old="img/abysse.svg" alt="">
  <div class="wrap">
   <div class="kicker">– 1 000 M · ABYSSES</div>
   <div class="son-grid">
@@ -1720,11 +1795,12 @@ footer .socials a{text-decoration:none;border-bottom:1px solid rgba(242,238,227,
   </div>
   <div class="mixes reveal"><div class="kicker" style="margin-bottom:14px">UN MIX PAR RÉSIDENT·E</div><div class="mixRow" id="mixRow"></div></div>
  </div>
+<img class="lino sw-baudroie" src="img/lino/baudroie_c.webp" data-old="none" alt="">
 </section>
 
 <!-- 5b SEACAST -->
 <section class="palier dark" id="seacast" data-depth="2000" data-name="Seacast">
- <img decoding="async" class="lino lA" src="img/jelly.svg" alt="">
+ <img decoding="async" class="lino lA" data-hide="1" src="img/lino/poisson_l.webp" data-old="img/jelly.svg" alt="">
  <div class="wrap sea-grid">
   <div>
    <div class="kicker">– 2 000 M · FOSSE</div>
@@ -1739,6 +1815,7 @@ footer .socials a{text-decoration:none;border-bottom:1px solid rgba(242,238,227,
    <a class="slMore" href="https://soundcloud.com/distantwaters/sets/seacast-serie" target="_blank" rel="noopener">Tous les épisodes sur SoundCloud ↗</a>
   </div>
  </div>
+<img class="lino lC sw-requin" src="img/lino/requin_c.webp" data-old="img/whale.svg" alt="">
 </section>
 
 <!-- 5c INSPIRATIONS -->
@@ -1750,11 +1827,12 @@ footer .socials a{text-decoration:none;border-bottom:1px solid rgba(242,238,227,
   <div class="insHint reveal" id="insHint">↻ SURVOLEZ UNE PLANCHE POUR LA RETOURNER</div>
   <div class="insPlates reveal" id="inspi"></div>
  </div>
+<img class="lino sw-pieuvre" src="img/lino/pieuvre_c.webp" data-old="none" alt="">
 </section>
 
 <!-- 6 CONTACT -->
 <section class="palier dark" id="contact" data-depth="4000" data-name="Contact">
- <img decoding="async" class="lino lE" src="img/trait2.webp" alt="">
+ <img decoding="async" class="lino lE" src="img/trait2.webp" data-hide="1" alt="">
  <div class="wrap">
   <div class="kicker">– 4 000 M · LE FOND</div>
   <div class="con-grid">
@@ -1777,8 +1855,8 @@ footer .socials a{text-decoration:none;border-bottom:1px solid rgba(242,238,227,
       <svg class="sea" viewBox="0 0 400 150" aria-hidden="true"><g class="bot"><path d="M190 52h20v18c0 5 12 10 12 24v32c0 5-4 8-8 8h-28c-4 0-8-3-8-8V94c0-14 12-19 12-24z" fill="rgba(158,211,230,.18)" stroke="#9ED3E6" stroke-width="2"/><rect x="192" y="44" width="16" height="10" rx="2" fill="#E0B57B"/><rect x="186" y="96" width="28" height="22" rx="2" fill="#F2EEE3" transform="rotate(-6 200 107)"/><path d="M190 104h20M190 110h14" stroke="#1D2F8C" stroke-width="1.4" transform="rotate(-6 200 107)"/></g><path class="w1" d="M0 118 Q25 108 50 118 T100 118 T150 118 T200 118 T250 118 T300 118 T350 118 T400 118 T450 118 T500 118" fill="none" stroke="#9ED3E6" stroke-width="2"/><path class="w2" d="M0 132 Q25 124 50 132 T100 132 T150 132 T200 132 T250 132 T300 132 T350 132 T400 132 T450 132 T500 132" fill="none" stroke="rgba(158,211,230,.45)" stroke-width="2"/></svg>
       <div class="kicker" style="color:var(--plancton)">BOUTEILLE LANCÉE · <span id="sentCh">BOOKING</span></div>
       <h3>Elle dérive vers nous.</h3>
-      <p>Merci <b id="sentName">!</b> Votre message flotte vers l'équipage. On vous répond depuis le fond, en général sous quelques jours.</p>
-      <div class="sentRow"><span class="pill">↳ distant.waters.music@gmail.com</span><span class="pill">Réponse sous 72 h</span></div>
+      <p>Merci <b id="sentName">!</b> Votre message flotte vers l'équipage. On vous répond depuis le fond.</p>
+      <div class="sentRow"><span class="pill">↳ distant.waters.music@gmail.com</span></div>
       <button type="button" class="btn btn-ghost" id="again">Écrire une autre bouteille</button>
      </div>
     </form>
@@ -1788,7 +1866,7 @@ footer .socials a{text-decoration:none;border-bottom:1px solid rgba(242,238,227,
      <div class="ph"><img loading="lazy" decoding="async" src="img/groupe.webp" alt="Le collectif sous le Serpent d'océan"><span class="pill">Sous le Serpent d'océan, Saint-Brevin</span></div>
      <div class="bd"><div class="k">CAISSON ÉTANCHE · KIT PRESSE</div><h3>Le kit presse, prêt à l'emploi.</h3>
       <ul><li><span>Kit presse complet<small><a href="kit/DistantWaters-KitPresse-2026.pdf" download>PDF ↓</a></small></span></li><li><span>Logos, 5 déclinaisons<small><a href="presse/DistantWaters-Logos.zip" download>SVG · PNG ↓</a></small></span></li><li><span>Photos du collectif et portraits<small>JPG</small></span></li><li><span>Illustrations lino<small>SVG · PNG</small></span></li><li><span>Bios courte, moyenne, longue<small>TXT</small></span></li></ul>
-      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-plancton" href="presse/DistantWaters-PackPresse.zip" download>Tout télécharger (.zip, 13 Mo) ↓</a><a class="btn btn-ghost" id="kitBtn" href="kit.html">Ouvrir le kit presse →</a></div></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-plancton" href="presse/DistantWaters-PackPresse.zip" download>Tout télécharger (.zip, 5 Mo) ↓</a><a class="btn btn-ghost" id="kitBtn" href="kit.html">Ouvrir le kit presse →</a></div></div>
     </div>
     <div class="logoHead"><span>LOGOS · 5 DÉCLINAISONS</span><a class="pill" id="allLogos" href="presse/DistantWaters-Logos.zip" download>Tous les logos (.zip) ↓</a></div>
     <div class="logos" id="logos"></div>
@@ -1804,7 +1882,7 @@ footer .socials a{text-decoration:none;border-bottom:1px solid rgba(242,238,227,
 <div class="scrim" id="scrim"></div>
 <aside class="bookSheet" id="book" aria-label="Booker Distant Waters"><div class="bsTop"><span class="kicker" style="margin:0">BOOKING</span><button class="round" id="bookX" aria-label="Fermer">✕</button></div>
  <h3>Booker Distant Waters</h3><p>Une date, un club, un festival : un·e résident·e, un b2b ou un plateau complet avec décor.</p>
- <ul><li><span>Formats</span><b>Club · open air · b2b</b></li><li><span>Durée</span><b>2 h à toute la nuit</b></li><li><span>Fiche technique</span><b><a href="kit.html#p6">Voir ↗</a></b></li><li><span>Kit presse</span><b><a href="kit.html">Ouvrir ↗</a></b></li><li><span>Réponse</span><b>sous 72 h</b></li></ul>
+ <ul><li><span>Formats</span><b>Club · open air · b2b</b></li><li><span>Durée</span><b>2 h à toute la nuit</b></li><li><span>Fiche technique</span><b><a href="kit.html#p6">Voir ↗</a></b></li><li><span>Kit presse</span><b><a href="kit.html">Ouvrir ↗</a></b></li></ul>
  <a class="btn btn-plancton" href="mailto:distant.waters.music@gmail.com">distant.waters.music@gmail.com →</a></aside>
 <div class="ftoast" id="ftoast"></div>
 <aside class="sheet" id="sheet"></aside>
@@ -1977,7 +2055,7 @@ $$('.ep').forEach(b=>b.onclick=()=>seaToggle(+b.dataset.i));
 /* Inspirations : une planche d'encyclopédie par résident·e. Remplir INSPI dès qu'on a le morceau : {t:'titre', a:'artiste · année', q:'la phrase', u:'lien'} */
 const INSPI={vic:null,sanssucre:null,jpeg:null,buzz:null,yola:null};
 const INSPI_EX={t:'The Riddle',a:'Sans Sucre · 2023',q:'« Le morceau qui m\u2019a donné envie de plonger, la première fois que je l\u2019ai joué en soirée. »',sc:'sanssucre-music/the-riddle'};
-const PLANCHE={vic:['Victopus vinylus','poulpe',2020],sanssucre:['Sansucrites insipidus','ammonite',2020],jpeg:['Jpelagia noctiluca','meduse',2022],buzz:['Buzzcinus maenas','crabe',2022],yola:['Yolasterias japonica','etoile',2026]};
+const PLANCHE=document.documentElement.classList.contains('nolino')?{vic:['Victopus vinylus','poulpe',2020],sanssucre:['Sansucrites insipidus','ammonite',2020],jpeg:['Jpelagia noctiluca','meduse',2022],buzz:['Buzzcinus maenas','crabe',2022],yola:['Yolasterias japonica','etoile',2026]}:{vic:['Vicippocampus vinylus','hippocampe',2020],sanssucre:['Sansumorus insipidus','fou',2020],jpeg:['Jpegasterias noctiluca','crabe',2022],buzz:['Buzzalgia undulata','algue',2022],yola:['Yolanummus japonicus','pieces',2026]};
 $('#inspi').innerHTML=crew.filter(c=>PLANCHE[c.k]).map((c,i)=>{ const P=PLANCHE[c.k]; let s=INSPI[c.k];
   const ex=!s; if(ex) s=INSPI_EX;
   const back=`<span class="insT">${s.t}</span><span class="insA">${s.a}</span>${s.q?`<span class="insQ">${s.q}</span>`:''}${s.sc?`<button class="insGo" type="button" data-sc="${s.sc}" aria-label="Écouter ${s.t}"><span class="lbl">▶ ÉCOUTER</span></button><span class="insProg"><span class="insBar"><i></i></span><span class="insTime">00:00</span></span>`:''}`;
