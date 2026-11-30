@@ -2470,8 +2470,12 @@ if(TOUCH_AUDIO){ document.documentElement.classList.add('touchAudio'); if(/[?&]v
       wd.bind(E.PAUSE,()=>{ g.ev=true; gOff(g,'sc'); }); wd.bind(E.FINISH,()=>{ g.ev=true; g.pos=0; gOff(g,'fin'); });
       wd.bind(E.PLAY_PROGRESS,e=>{ g.ev=true; g.lastProg=Date.now(); const t=e.currentPosition/1000; g.pos=t; g.base=t; g.t0=Date.now(); if(!g.on) gOn(g,'prog'); g.h.prog&&g.h.prog(t); }); }).catch(()=>log('api échec')); }
   /* filet de sécurité : toucher un lecteur caché fait passer le focus dans son cadre, on le voit et on bascule l'affichage */
+  /* vérité = l'état réel du lecteur SoundCloud : on recale l'affichage dessus (disque, bouton) */
+  function verify(g){ if(!g||!g.wd) return; try{ g.wd.isPaused(p=>{ if(p&&g.on) gOff(g,'verif'); else if(!p&&!g.on) gOn(g,'verif'); }); }catch(_){} }
+  setInterval(()=>G.forEach(g=>{ if(g.wd&&(g.on||Date.now()-(g.tap||0)<6000)) verify(g); }),1200);
   addEventListener('blur',()=>setTimeout(()=>{ const a=document.activeElement, g=G.find(o=>o.f&&o.f===a); if(!g) return; if(Date.now()-(g.tap||0)<700) return; g.tap=Date.now();
-      if(g.on) gOff(g,'doigt'); else gOn(g,'doigt');
+      if(!g.ev){ if(g.on) gOff(g,'doigt'); else gOn(g,'doigt'); }
+      [400,900,1800].forEach(t=>setTimeout(()=>verify(g),t));
       setTimeout(()=>{ try{ a.blur(); }catch(_){} try{ window.focus(); }catch(_){} },250); },0));
   /* si SoundCloud ne donne pas l'avancée, on fait défiler le temps nous-mêmes */
   setInterval(()=>{ if(cur&&cur.h.prog&&(!cur.lastProg||Date.now()-cur.lastProg>2500)) cur.h.prog(cur.base+(Date.now()-cur.t0)/1000); },1000);
