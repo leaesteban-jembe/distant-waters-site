@@ -2146,10 +2146,10 @@ $('#buoyForm').onsubmit=e=>{ e.preventDefault(); netSend($('#buoyForm')).catch((
 
 /* ---------- le son ---------- */
 const releases=[
- {vc:'120,72,30',vg:'224,181,123',bpm:[124,118,128,112],c:'DW01',t:'The First Dive',s:'SANS SUCRE · MAI 2021 · VINYLE',tr:[['A1','Sans Sucre','Tetrodoxin'],['A2','Sans Sucre','Aqualung'],['B1','Sans Sucre','Sequential Hermaphrodism'],['B2','Sans Sucre','Ampullae of Lorenzini']],rpm:45},
+ {vc:'120,72,30',vg:'224,181,123',bpm:[124,118,128,112],c:'DW01',t:'The First Dive',s:'SANS SUCRE · MAI 2021 · VINYLE',img:['dw01a','dw01b'],tr:[['A1','Sans Sucre','Tetrodoxin'],['A2','Sans Sucre','Aqualung'],['B1','Sans Sucre','Sequential Hermaphrodism'],['B2','Sans Sucre','Ampullae of Lorenzini']],rpm:45},
  {vc:'20,70,110',vg:'158,211,230',bpm:[122,126,130,120],c:'DW02',t:'Synchronized Hunting',s:'VARIOUS ARTISTS · AOÛT 2022 · VINYLE',img:['dw02b','dw02a'],tr:[['A1','Solidwood','Evolution Of Dreams'],['A2','Sans Sucre','The Sea Banquet'],['B1','Groenogen & Soyouz','Liquid Warming'],['B2','Human Logo','Scuba Disco']],rpm:45},
  {vc:'52,30,120',vg:'160,128,240',bpm:[128,124,132,118],c:'DW03',t:'Keepers Of The Ruins',s:'EMI ÖMAR & SANS SUCRE · MARS 2023 · VINYLE',img:['dw03b','dw03a'],tr:[['A1','Emi Ömar','????'],['A2','Emi Ömar','Aquaboulevard'],['B1','Sans Sucre','The Living Wreck'],['B2','Sans Sucre','The Riddle']],rpm:33},
- {vc:'40,110,90',vg:'217,242,92',bpm:[116,120,126,134],c:'DW04',t:'The Bell On Ice',s:'AKYKI · JUIN 2024 · NUMÉRIQUE',tr:[['A1','Akyki','One Hundred Years'],['A2','Akyki','Salted Suite'],['B1','Akyki','The Bell On Ice'],['B2','Akyki','River Denizens']],rpm:33}];
+ {vc:'40,110,90',vg:'217,242,92',bpm:[116,120,126,134],c:'DW04',t:'The Bell On Ice',s:'AKYKI · JUIN 2024 · NUMÉRIQUE',img:['dw04a','dw04b'],tr:[['A1','Akyki','One Hundred Years'],['A2','Akyki','Salted Suite'],['B1','Akyki','The Bell On Ice'],['B2','Akyki','River Denizens']],rpm:33}];
 let R=0, face='a', TR=0;
 const pos=[[28,32],[74,24],[66,64],[32,74]];
 function renderRel(){ $('#rel').innerHTML=releases.map((r,i)=>`<button class="${i===R?'on':''}" data-i="${i}"><span class="c">${r.c}</span><span class="t">${r.t}</span><span class="s">${r.s}</span></button>`).join(''); $$('#rel button').forEach(b=>b.onclick=()=>{ const dk=$('#deck'); const r=dk.getBoundingClientRect(); if(r.top>innerHeight*.55||r.bottom<80) dk.scrollIntoView({behavior:'smooth',block:'center'});
