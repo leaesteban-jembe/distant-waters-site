@@ -1403,7 +1403,7 @@ html.inapp #fp .hpCaus{display:none}
 .ep.on .pb::after{border:0;width:12px;height:14px;margin:0;background:linear-gradient(90deg,#0E1640 0 35%,transparent 35% 65%,#0E1640 65%)}
 .slMore{display:inline-block;margin-top:14px;font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--plancton);text-decoration:none;border-bottom:1px solid rgba(217,242,92,.4)}
 .insHint{margin-top:14px;font:700 10px var(--mono);letter-spacing:.14em;color:var(--plancton)}
-.insPlates{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:40px}
+.insPlates{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:40px}
 .insPl{position:relative;perspective:1000px;display:flex;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
 .insIn{position:relative;flex:1;display:flex;transition:transform .75s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
 @media (hover:hover){.insPl:hover .insIn{transform:rotateY(180deg)}}
@@ -1440,6 +1440,8 @@ html.inapp #fp .hpCaus{display:none}
 .insHit{position:absolute;z-index:5;border-radius:999px;overflow:hidden;pointer-events:none}
 .insPl.insFlip .insHit{pointer-events:auto}
 .insHit .ghost iframe{opacity:.001!important}
+.ytHit{position:absolute;z-index:5;border-radius:999px;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.ytHit>*{position:absolute;left:50%;top:50%;width:356px!important;height:200px!important;border:0;transform:translate(-50%,-50%) scale(.42);opacity:.01}
 .insNow{position:absolute;z-index:2;left:50%;bottom:17px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;font:italic 11px Georgia,serif;white-space:nowrap;opacity:0;transition:opacity .4s}
 .insNow b{display:flex;gap:2px;align-items:flex-end;height:9px}.insNow b i{width:2px;background:var(--nuit);animation:insEq .9s ease-in-out infinite}
 .insNow b i:nth-child(2){animation-delay:-.3s}.insNow b i:nth-child(3){animation-delay:-.6s}
@@ -1660,6 +1662,9 @@ img.sw2-baudroie.lino[data-old]{width:min(35.2vw,512px)!important;left:3%!import
  .insTune div>span{white-space:nowrap;letter-spacing:.06em!important;margin-top:2px}
 }
 
+.big img[src*="brume"],.thumbs img[src*="brume"]{object-position:50% 22%}
+/* six planches sur ordi : le nom latin passe sur deux lignes au lieu d'être coupé */
+@media (min-width:901px){ .insLat{white-space:normal!important;overflow:visible!important;line-height:1.15!important;min-height:2.3em;display:flex;align-items:center;justify-content:center;text-align:center} }
 /* Sans Sucre : visage recadré et plus lisible, fou plus discret */
 .insRond img.ph[src*="sanssucre"]{object-position:72% 42%!important;transform:scale(1.35);transform-origin:68% 42%;filter:grayscale(1) sepia(.5) hue-rotate(185deg) saturate(3.2) contrast(1.25) brightness(.72)!important}
 .insRond img.an[src*="fou"]{opacity:.38!important;object-position:70% 20%;transform:scale(1.5)!important;transform-origin:70% 15%}
@@ -1705,9 +1710,9 @@ img.sw2-baudroie.lino[data-old]{width:min(35.2vw,512px)!important;left:3%!import
  <div class="wrap surf-grid">
   <div>
    <div class="bigLogo reveal" id="bigLogo" data-note><svg class="refrSvg" viewBox="40 45 1160 780" style="overflow:visible"><use href="#dw" fill="#E6F6FA" opacity=".42" x="40" y="45" width="1160" height="780" class="refr"/></svg><div class="strips" id="strips" aria-hidden="true"></div><span class="note-pin"><b>LOGO LIQUIDE</b>Mouvance aquatique : le lettrage est vu à travers l'eau (déformation qui coule lentement), un reflet clair décalé comme une réfraction, et la lumière des caustiques qui joue sur les lettres. Toucher : onde. Effet actif aussi sur mobile, allégé.</span></div>
-   <div class="sub">LABEL ET COLLECTIF ÉLECTRONIQUE · NANTES · DEPUIS 2020</div>
+   <div class="sub">LABEL ET COLLECTIF · NANTES · DEPUIS 2020</div>
    <h1 class="display words" id="promise">House &amp; Co</h1>
-   <p class="heroSub reveal">Cinq résident·es, quatre sorties vinyle, plus de 40 plongées en club et open air.</p>
+   <p class="heroSub reveal">(I)ode électronique. Six résident·es, quatre sorties, plus de 40 plongées en club et open air.</p>
    <div class="heroActs reveal"><a class="btn hA1" href="#son">▶ Écouter</a><button class="btn hA2" data-book>Booker</button><a class="btn hA3" href="kit.html">Kit presse ↓</a></div>
   </div>
   <div class="heroPhoto reveal" id="fp">
@@ -1728,20 +1733,20 @@ img.sw2-baudroie.lino[data-old]{width:min(35.2vw,512px)!important;left:3%!import
   <div class="man-grid">
    <div>
     <h2 class="words manTitle">La curiosité plutôt que l'entre-soi.</h2>
-    <div class="code reveal" data-note><span class="pill">Fêtes inclusives</span><span class="pill">Parité</span><span class="pill">Artistes inédits à Nantes</span><span class="note-pin"><b>CODE DE BORD</b>Les trois engagements du collectif, tirés de leur press kit.</span></div>
-    <p class="chapo reveal">Né à Nantes en 2020, Distant Waters réunit des passionné·es qui sortent des sentiers battus pour organiser des événements et faire découvrir des artistes émergents, souvent inédits sur la scène nantaise.</p>
+    <div class="code reveal" data-note><span class="pill">Fêtes inclusives</span><span class="pill">Découvertes musicales</span><span class="pill">Ancrage local</span><span class="note-pin"><b>CODE DE BORD</b>Les trois engagements du collectif, tirés de leur manifeste.</span></div>
+    <p class="chapo reveal">Né à Nantes en 2020 d'une affection pour les musiques électroniques, Distant Waters réunit des passionné·es animé·es par une volonté de proposer des événements culturels inédits et fédérateurs.</p>
     <button class="readmore btn" id="readmore"><span>Lire le manifeste en entier</span><i>↓</i></button>
     <div class="more" id="more">
-     <p>On y joue une house décomplexée, nourrie d'electro, de riffs synthétiques et de la mélancolie assumée de la new wave.</p>
-     <p>Notre identité est ancrée à Nantes, entre rayonnement culturel, proximité de l'océan et essor de la scène électronique. Née d'une fascination commune pour les mondes marins, elle fait de chaque événement une plongée exaltante dans un nouveau monde musical.</p>
-     <p>Nos décors sont fabriqués à la main, à partir de matériaux récupérés et upcyclés. Nous défendons des fêtes inclusives, bienveillantes et ouvertes à toutes et tous, où la curiosité l'emporte sur l'entre-soi.</p>
+     <p>Bien qu'initialement porté par les sonorités house, trance et techno, l'univers de Distant Waters se veut large et aux influences multiples (rock alternatif, future jazz, trip hop, broken beat, downtempo, ambient).</p>
+     <p>Particulièrement attaché à la proximité de l'océan et au rayonnement culturel de Nantes et de sa scène électronique, notre collectif et label s'efforce de faire de chaque événement une plongée exaltante dans un nouveau monde musical, en laissant la part belle aux artistes émergents et aux performances live.</p>
+     <p>Nos décors sont essentiellement fabriqués à la main, à partir de matériaux récupérés et upcyclés. Nous défendons des fêtes inclusives, bienveillantes et ouvertes à toustes, où la curiosité et le partage l'emportent sur l'entre-soi.</p>
     </div>
    </div>
    <div class="lamp reveal" id="lamp" data-note><img loading="lazy" decoding="async" src="img/lino/lampe.webp" data-old="img/lino.webp" alt="Linogravure du collectif"><div class="veil"></div><div class="cap"><b>PROMENEZ LA LAMPE</b><p>Nos décors sont fabriqués à la main, en matériaux récupérés et upcyclés.</p></div><span class="note-pin"><b>LAMPE TORCHE</b>Déplacez la souris ou le doigt : le dessin se révèle comme en plongée de nuit.</span></div>
   </div>
   <div class="echoBand" id="echoBand" data-note><span class="note-pin"><b>ÉCHOS SONAR</b>Chaque date est un écho : le point s'allume et envoie ses ondes quand on l'atteint, le texte sort du flou. Bande sombre pleine largeur, comme une zone d'ombre qu'on traverse.</span>
    <div class="ebIn"><div class="ebHead"><div class="kicker">ÉCHOS · NOTRE HISTOIRE</div><h3>Ce que le sonar a capté depuis 2020.</h3></div>
-   <div class="ecGrid" id="ecGrid"><i class="thr"><b></b></i><div class="radar" id="radar" aria-hidden="true"><div class="scope"><i class="r1"></i><i class="r2"></i><i class="r3"></i><i class="cx"></i><i class="cy"></i><div class="sweep3"></div><div class="blips3" id="blips3"></div></div><div class="ro"><small>SONAR · ÉCHO <b id="roN">01</b> / 08</small><strong id="roY">2020</strong><span id="roT">Le label</span><em id="roD">– 140 m</em></div></div><div class="ec" style="--d:0ms"><i class="src"><b class="sw"></b></i><i class="rg"></i><i class="rg"></i><i class="rg"></i><div class="c"><div class=yr>2020</div><h4>Le label</h4><p>Vic et Sans Sucre lancent le label Distant Waters à Nantes.</p></div></div><div class="ec" style="--d:160ms"><i class="src"><b class="sw"></b></i><i class="rg"></i><i class="rg"></i><i class="rg"></i><div class="c"><div class=yr>2021</div><h4>DW01</h4><p>The First Dive, premier EP de Sans Sucre.</p></div></div><div class="ec" style="--d:320ms"><i class="src"><b class="sw"></b></i><i class="rg"></i><i class="rg"></i><i class="rg"></i><div class="c"><div class=yr>2021</div><h4>Seacast</h4><p>En mars, premier épisode de la série Seacast.</p></div></div><div class="ec" style="--d:480ms"><i class="src"><b class="sw"></b></i><i class="rg"></i><i class="rg"></i><i class="rg"></i><div class="c"><div class=yr>2022</div><h4>Le collectif</h4><p>Jpeg et Buzz embarquent : le collectif naît, premières soirées au 40 Pieds.</p></div></div><div class="ec" style="--d:640ms"><i class="src"><b class="sw"></b></i><i class="rg"></i><i class="rg"></i><i class="rg"></i><div class="c"><div class=yr>2022</div><h4>CO2 Club Origin</h4><p>Des soirées au CO2, de juin 2022 à février 2024.</p></div></div><div class="ec" style="--d:800ms"><i class="src"><b class="sw"></b></i><i class="rg"></i><i class="rg"></i><i class="rg"></i><div class="c"><div class=yr>2023</div><h4>Macadam</h4><p>Depuis septembre 2023, la résidence au cœur des plongées.</p></div></div><div class="ec" style="--d:960ms"><i class="src"><b class="sw"></b></i><i class="rg"></i><i class="rg"></i><i class="rg"></i><div class="c"><div class=yr>2024</div><h4>Atelier du Dahu</h4><p>Des soirées à l'Atelier du Dahu depuis 2024.</p></div></div><div class="ec now" style="--d:1120ms"><i class="src"><b class="sw"></b></i><i class="rg"></i><i class="rg"></i><i class="rg"></i><div class="c"><div class=yr>2026</div><h4>Cinq à bord</h4><p>Vic, Sans Sucre, Jpeg, Buzz et Yola.</p></div></div></div></div></div></div>
+   <div class="ecGrid" id="ecGrid"><i class="thr"><b></b></i><div class="radar" id="radar" aria-hidden="true"><div class="scope"><i class="r1"></i><i class="r2"></i><i class="r3"></i><i class="cx"></i><i class="cy"></i><div class="sweep3"></div><div class="blips3" id="blips3"></div></div><div class="ro"><small>SONAR · ÉCHO <b id="roN">01</b> / 08</small><strong id="roY">2020</strong><span id="roT">Le label</span><em id="roD">– 140 m</em></div></div><div class="ec" style="--d:0ms"><i class="src"><b class="sw"></b></i><i class="rg"></i><i class="rg"></i><i class="rg"></i><div class="c"><div class=yr>2020</div><h4>Le label</h4><p>Vic et Sans Sucre lancent le label Distant Waters à Nantes.</p></div></div><div class="ec" style="--d:160ms"><i class="src"><b class="sw"></b></i><i class="rg"></i><i class="rg"></i><i class="rg"></i><div class="c"><div class=yr>2021</div><h4>DW01</h4><p>The First Dive, premier EP de Sans Sucre.</p></div></div><div class="ec" style="--d:320ms"><i class="src"><b class="sw"></b></i><i class="rg"></i><i class="rg"></i><i class="rg"></i><div class="c"><div class=yr>2021</div><h4>Seacast</h4><p>En mars, premier épisode de la série Seacast.</p></div></div><div class="ec" style="--d:480ms"><i class="src"><b class="sw"></b></i><i class="rg"></i><i class="rg"></i><i class="rg"></i><div class="c"><div class=yr>2022</div><h4>Le collectif</h4><p>Jpeg et Buzz embarquent : le collectif naît, premières soirées au 40 Pieds.</p></div></div><div class="ec" style="--d:640ms"><i class="src"><b class="sw"></b></i><i class="rg"></i><i class="rg"></i><i class="rg"></i><div class="c"><div class=yr>2022</div><h4>CO2 Club Origin</h4><p>Des soirées au CO2, de juin 2022 à février 2024.</p></div></div><div class="ec" style="--d:800ms"><i class="src"><b class="sw"></b></i><i class="rg"></i><i class="rg"></i><i class="rg"></i><div class="c"><div class=yr>2023</div><h4>Macadam</h4><p>Depuis septembre 2023, la résidence au cœur des plongées.</p></div></div><div class="ec" style="--d:960ms"><i class="src"><b class="sw"></b></i><i class="rg"></i><i class="rg"></i><i class="rg"></i><div class="c"><div class=yr>2024</div><h4>Atelier du Dahu</h4><p>Des soirées à l'Atelier du Dahu depuis 2024.</p></div></div><div class="ec now" style="--d:1120ms"><i class="src"><b class="sw"></b></i><i class="rg"></i><i class="rg"></i><i class="rg"></i><div class="c"><div class=yr>2027</div><h4>Six à bord</h4><p>Brume rejoint Vic, Sans Sucre, Jpeg, Buzz et Yola.</p></div></div></div></div></div></div>
   </div>
  </div>
 </section>
@@ -1752,7 +1757,7 @@ img.sw2-baudroie.lino[data-old]{width:min(35.2vw,512px)!important;left:3%!import
  <div class="wrap">
   <div class="kicker">– 80 M · RÉCIF</div>
   <h2 class="words">L'équipage</h2>
-  <p class="chapo reveal">Cinq passionné·es réunis par une même envie : sortir des sentiers battus et faire découvrir des artistes émergents.</p>
+  <p class="chapo reveal">Six passionné·es réunis par une même envie : sortir des sentiers battus et faire découvrir des artistes émergents.</p>
   <div class="crew" id="crew" data-note><span class="note-pin" style="left:auto;right:0"><b>PORTRAITS QUI FLOTTENT</b>Chacun dérive à sa vitesse. Clic ou toucher : la fiche s'ouvre. Les photos gardent leur lumière dorée.</span></div>
  </div>
 <img class="lino sw2-coq" src="img/lino/coquillage_c.webp" data-old="none" alt="">
@@ -1818,7 +1823,7 @@ img.sw2-baudroie.lino[data-old]{width:min(35.2vw,512px)!important;left:3%!import
     <h2 class="words">Le son</h2>
     <p class="chapo reveal" style="font-size:19px">Un label, quatre sorties et autant de singularités.</p>
     <div class="rel reveal" id="rel"></div>
-    <div class="diver reveal" id="diver" data-note><div class="hub"><img loading="lazy" decoding="async" src="img/dw02b.webp" alt=""></div><div><b>CLIP · THE DIVER</b><div style="font-weight:500">Sans Sucre</div><small>Réalisé par @planet.bich · voir le clip</small></div><span class="note-pin"><b>HUBLOT</b>Le clip se lance dans le hublot, plein écran au clic.</span></div>
+    <div class="diver reveal" id="diver" data-note><div class="hub"><img loading="lazy" decoding="async" src="img/diver.webp" alt=""></div><div><b>CLIP · THE DIVER</b><div style="font-weight:500">Sans Sucre</div><small>Single numérique · réalisé par @planet.bich · voir le clip</small></div><span class="note-pin"><b>HUBLOT</b>Le clip se lance dans le hublot, plein écran au clic.</span></div>
    </div>
    <div class="deck reveal">
     <div class="deckWrap" id="deck" data-note><div class="sonar2" id="sonar2" aria-hidden="false"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="axisH"></i><div class="sweep2"></div><span class="lblA">FACE A</span><span class="lblB">FACE B</span></div><div class="platter"></div>
@@ -1862,7 +1867,7 @@ img.sw2-baudroie.lino[data-old]{width:min(35.2vw,512px)!important;left:3%!import
  <div class="wrap">
   <div class="kicker">– 3 000 M · LUMIÈRES DES ABYSSES</div>
   <h2 class="words">Avant de plonger, on inspire.</h2>
-  <p class="chapo reveal">Cinq spécimens, cinq morceaux : celui qui les a fait plonger, ou qui tourne en boucle en ce moment.</p>
+  <p class="chapo reveal">Six spécimens, six morceaux : celui qui les a fait plonger, ou qui tourne en boucle en ce moment.</p>
   <div class="insHint reveal" id="insHint">↻ SURVOLEZ UNE PLANCHE POUR LA RETOURNER</div>
   <div class="insPlates reveal" id="inspi"></div>
  </div>
@@ -2059,14 +2064,15 @@ let lampVis=false; new IntersectionObserver(es=>{lampVis=es[0].isIntersecting;})
 /* ---------- équipage ---------- */
 const crew=[
  {k:'vic',n:'Vic',bio:"Explorateur sonore depuis plus de dix ans, Vic se passionne pour les vinyles méconnus, les faces B oubliées et les remixes de pop méconnaissables. Trance d'une autre époque, house offensive, Electro syncopée et chaleur de l'Italo Disco : des sets puissants et colorés.",pos:[70,180,200],d:7},
- {k:'sanssucre',n:'Sans Sucre',bio:"Co-fondateur du label et collectif Distant Waters, Sans Sucre est un compositeur passionné qui se découvre une casquette de DJ sur le tard. Il porte une affection particulière pour la chaleur des sonorités rétro-futuristes, les mélodies envoûtantes et les grooves rebondissants. Il parfait sa collection de morceaux en constante évolution pour livrer des sets dansants et mélancoliques où l'electro rencontre le rock, l'italo, la new wave et l'acid house.",pos:[290,60,200],d:9},
+ {k:'sanssucre',n:'Sans Sucre',bio:"Co-fondateur du label et collectif Distant Waters, Sans Sucre est un compositeur passionné qui se découvre une casquette de DJ sur le tard. Il parfait sa collection de morceaux en constante évolution pour livrer des sets dansants et mélancoliques où l'electro rencontre le rock, l'italo, la new wave et l'acid house.",pos:[290,60,200],d:9},
  {k:'jpeg',n:'Jpeg',bio:"Digger chevronné, du genre à annuler un rencard parce que son disquaire préféré fait une nocturne. Biberonné au rock psychédélique des années 70 : basses enrobées, percussions incisives et synthés empruntés au funk et à la disco.",pos:[210,400,200],d:8},
- {k:'buzz',n:'Buzz',bio:"C'est dans une curiosité presque maladive que Buzz a construit son univers musical depuis petit, des sonorités rock au groove du trip hop jusqu'aux musiques électroniques. Le flair affûté et les oreilles grandes ouvertes, il déniche aussi bien des vieilleries oubliées que de discrètes nouveautés. Il a ce don particulier de reconnaître ce qui fédère, mêlé d'un sens du timing avisé. Sans limite de style ni d'époque, Buzz est capable de rythmer des journées calmes tout comme des nuits sans fin.",pos:[440,330,200],d:10},
- {k:'yola',n:'Yola',bio:"Sur la scène nantaise depuis 2025. La house en porte-étendard, entre dub, deep et tech house : des sets instinctifs et fédérateurs, des basses enveloppantes et des rythmiques entraînantes.",pos:[500,40,200],d:7.5,dates:[['02.09.26','Off Tonique, Fort Tonique Dinan'],['18.09.26','Macadam, Nantes'],['05.12.26','Voiceless Session, LAB Nantes']]}];
+ {k:'buzz',n:'Buzz',bio:"Vagabondant entre les sonorités rock, le groove du trip hop et les mélodies synth-pop, Buzz développe son univers musical sans limite de style ni d'époque pour rythmer des journées calmes tout comme des nuits sans fin.",pos:[420,360,200],d:10},
+ {k:'yola',n:'Yola',bio:"Sur la scène nantaise depuis 2025. La house en porte-étendard, entre dub, deep et tech house : des sets instinctifs et fédérateurs, des basses enveloppantes et des rythmiques entraînantes.",pos:[500,40,200],d:7.5,dates:[['02.09.26','Off Tonique, Fort Tonique Dinan'],['18.09.26','Macadam, Nantes'],['05.12.26','Voiceless Session, LAB Nantes']]},
+ {k:'brume',n:'Brume',bio:"Brume est un amoureux de musique depuis toujours. Très tôt, le chemin tracé par les sonorités jazzy s'est élargi au fil des influences électroniques. Ancien membre de la grande famille Haribo House (Paris), il s'installe à Nantes en 2021. Ces expériences lui permettent d'affiner sa sensibilité et de développer une approche personnelle de la musique. Amoureux de minimal aux influences diverses, il parvient avec brio à surprendre événement après événement son auditoire grâce à son univers plein de subtilités.",pos:[680,250,200],d:8.5}];
 const crewEl=$('#crew');
 crew.forEach((c,i)=>{ const el=document.createElement('div'); el.className='p'; el.style.left=`calc((100% - ${c.pos[2]+20}px) * ${(c.pos[0]/680).toFixed(3)})`; el.style.top=c.pos[1]+'px'; el.style.animationDuration=c.d+'s'; el.style.animationDelay=(-i*1.7)+'s';
   el.innerHTML=`<div class="ph" style="width:${c.pos[2]}px;height:${c.pos[2]}px"><img decoding="async" src="img/${c.k}.webp" alt="${c.n}"></div><h3>${c.n}</h3>`; el.onclick=()=>openSheet(i); crewEl.appendChild(el); });
-let SI=-1; const KF={vic:'Vic',sanssucre:'SansSucre',jpeg:'Jpeg',buzz:'Buzz',yola:'Yola'};
+let SI=-1; const KF={vic:'Vic',sanssucre:'SansSucre',jpeg:'Jpeg',buzz:'Buzz',yola:'Yola',brume:'Brume'};
 function openSheet(i,dir){ const c=crew[i]; SI=i; $$('.crew .p').forEach((p,k)=>p.classList.toggle('sel',k===i)); const N=crew.length, pv=crew[(i+N-1)%N], nx=crew[(i+1)%N];
   $('#sheet').innerHTML=`<div class="top"><span>RÉSIDENT·E ${i+1} / ${N}</span><button class="round" id="sx" aria-label="Fermer">✕</button></div>
   <div class="thumbs">${crew.map((m,k)=>`<button data-k="${k}" class="${k===i?'on':''}" aria-label="${m.n}"><img loading="lazy" decoding="async" src="img/${m.k}.webp" alt=""></button>`).join('')}</div>
@@ -2092,13 +2098,13 @@ $$('.ep').forEach(b=>b.onclick=()=>seaToggle(+b.dataset.i));
 
 /* Inspirations de l'équipage : un morceau par résident·e (à compléter) */
 /* Inspirations : une planche d'encyclopédie par résident·e. Remplir INSPI dès qu'on a le morceau : {t:'titre', a:'artiste · année', q:'la phrase', u:'lien'} */
-const INSPI={vic:null,sanssucre:null,jpeg:null,buzz:null,yola:null};
+const INSPI={vic:null,sanssucre:{t:'Boxcar',a:'Dubsect · 1989',q:'« La simplicité et la sensualité d\u2019une house parfaitement orchestrée. »',yt:'u2eEaUtpvT8'},jpeg:null,buzz:{t:'Ntrippi',a:'IMU · 2025',q:'« Une guitare, un groove, un synthé qui aboie, intemporel. »',yt:'Zz6WEeSC_TQ'},yola:null,brume:{t:'Wake The Town',a:'Cousin',q:'« Une minimal obscure et envoûtante. »',yt:'yfPBBUB_kJs'}};
 const INSPI_EX={t:'The Riddle',a:'Sans Sucre · 2023',q:'« Le morceau qui m\u2019a donné envie de plonger, la première fois que je l\u2019ai joué en soirée. »',sc:'sanssucre-music/the-riddle'};
-const PLANCHE=document.documentElement.classList.contains('nolino')?{vic:['Victopus vinylus','poulpe',2020],sanssucre:['Sansucrites insipidus','ammonite',2020],jpeg:['Jpelagia noctiluca','meduse',2022],buzz:['Buzzcinus maenas','crabe',2022],yola:['Yolasterias japonica','etoile',2026]}:{vic:['Vicippocampus vinylus','hippocampe',2020],sanssucre:['Sansumorus insipidus','fou',2020],jpeg:['Jpegasterias noctiluca','crabe',2022],buzz:['Buzzalgia undulata','algue',2022],yola:['Yolanummus japonicus','pieces',2026]};
+const PLANCHE=document.documentElement.classList.contains('nolino')?{vic:['Victopus vinylus','poulpe',2020],sanssucre:['Sansucrites insipidus','ammonite',2020],jpeg:['Jpelagia noctiluca','meduse',2022],buzz:['Buzzcinus maenas','crabe',2022],yola:['Yolasterias japonica','etoile',2026],brume:['Brumella nebulosa','meduse',2027]}:{vic:['Vicippocampus vinylus','hippocampe',2020],sanssucre:['Sansumorus insipidus','fou',2020],jpeg:['Jpegasterias noctiluca','crabe',2022],buzz:['Buzzalgia undulata','algue',2022],yola:['Yolanummus japonicus','pieces',2026],brume:['Brumella nebulosa','meduse',2027]};
 $('#inspi').innerHTML=crew.filter(c=>PLANCHE[c.k]).map((c,i)=>{ const P=PLANCHE[c.k]; let s=INSPI[c.k];
   const ex=!s; if(ex) s=INSPI_EX;
-  const back=`<span class="insT">${s.t}</span><span class="insA">${s.a}</span>${s.q?`<span class="insQ">${s.q}</span>`:''}${s.sc?`<button class="insGo" type="button" data-sc="${s.sc}" aria-label="Écouter ${s.t}"><span class="lbl">▶ ÉCOUTER</span></button><span class="insProg"><span class="insBar"><i></i></span><span class="insTime">00:00</span></span>`:''}`;
-  return `<div class="insPl" tabindex="0" role="button" aria-label="Retourner la planche de ${c.n}"><div class="insIn"><div class="insF"><div class="insHd"><span>Pl. ${['I','II','III','IV','V'][i]}</span><i>Fig. ${i+1}</i></div><div class="insImg"><span class="insRond"><img class="ph" loading="lazy" decoding="async" src="img/${c.k}.webp" alt="${c.n}"><img class="an" loading="lazy" decoding="async" src="img/inspi/${P[1]}.webp" alt="" aria-hidden="true"><img class="an c" loading="lazy" decoding="async" src="img/inspi/${P[1]}.webp" alt="" aria-hidden="true"></span></div><div class="insTx"><div class="insLat">${P[0]}</div><div class="insAu">${c.n}</div><div class="insTune"><span class="nt">♪</span><div><b>${s.t}</b><span>${s.sc?'retourner pour écouter':'retourner la planche'}</span></div></div></div><span class="insTurn" aria-hidden="true"></span><span class="insNow"><b><i></i><i></i><i></i></b>en écoute</span></div><div class="insB"><span class="insK">CE QUI L'A FAIT PLONGER</span>${back}</div></div>${s.sc?'<span class="insHit" data-sc="'+s.sc+'"></span>':''}</div>`; }).join('');
+  const back=`<span class="insT">${s.t}</span><span class="insA">${s.a}</span>${s.q?`<span class="insQ">${s.q}</span>`:''}${s.sc?`<button class="insGo" type="button" data-sc="${s.sc}" aria-label="Écouter ${s.t}"><span class="lbl">▶ ÉCOUTER</span></button><span class="insProg"><span class="insBar"><i></i></span><span class="insTime">00:00</span></span>`:''}${s.yt?`<button class="insGo insYt" type="button" aria-label="Écouter ${s.t}"><span class="lbl">▶ ÉCOUTER</span></button><span class="insProg"><span class="insBar"><i></i></span><span class="insTime">00:00</span></span>`:''}`;
+  return `<div class="insPl" tabindex="0" role="button" aria-label="Retourner la planche de ${c.n}"><div class="insIn"><div class="insF"><div class="insHd"><span>Pl. ${['I','II','III','IV','V','VI'][i]}</span><i>Fig. ${i+1}</i></div><div class="insImg"><span class="insRond"><img class="ph" loading="lazy" decoding="async" src="img/${c.k}.webp" alt="${c.n}"><img class="an" loading="lazy" decoding="async" src="img/inspi/${P[1]}.webp" alt="" aria-hidden="true"><img class="an c" loading="lazy" decoding="async" src="img/inspi/${P[1]}.webp" alt="" aria-hidden="true"></span></div><div class="insTx"><div class="insLat">${P[0]}</div><div class="insAu">${c.n}</div><div class="insTune"><span class="nt">♪</span><div><b>${s.t}</b><span>${s.sc||s.yt?'retourner pour écouter':'retourner la planche'}</span></div></div></div><span class="insTurn" aria-hidden="true"></span><span class="insNow"><b><i></i><i></i><i></i></b>en écoute</span></div><div class="insB"><span class="insK">CE QUI L'A FAIT PLONGER</span>${back}</div></div>${s.sc?'<span class="insHit" data-sc="'+s.sc+'"></span>':''}${s.yt?'<span class="ytHit" data-yt="'+s.yt+'"></span>':''}</div>`; }).join('');
 const insHover=matchMedia('(hover:hover)').matches;
 $$('.insPl').forEach(p=>{ p.onclick=()=>{ if(insHover) return; const on=!p.classList.contains('insFlip'); $$('.insPl').forEach(x=>x.classList.remove('insFlip')); p.classList.toggle('insFlip',on); }; p.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); p.classList.toggle('insFlip'); } }; });
 if(matchMedia('(hover:none)').matches) $('#insHint').textContent='↻ TOUCHEZ UNE PLANCHE POUR LA RETOURNER';
@@ -2146,10 +2152,10 @@ $('#buoyForm').onsubmit=e=>{ e.preventDefault(); netSend($('#buoyForm')).catch((
 
 /* ---------- le son ---------- */
 const releases=[
- {vc:'120,72,30',vg:'224,181,123',bpm:[124,118,128,112],c:'DW01',t:'The First Dive',s:'SANS SUCRE · MAI 2021 · VINYLE',img:['dw01a','dw01b'],tr:[['A1','Sans Sucre','Tetrodoxin'],['A2','Sans Sucre','Aqualung'],['B1','Sans Sucre','Sequential Hermaphrodism'],['B2','Sans Sucre','Ampullae of Lorenzini']],rpm:45},
- {vc:'20,70,110',vg:'158,211,230',bpm:[122,126,130,120],c:'DW02',t:'Synchronized Hunting',s:'VARIOUS ARTISTS · AOÛT 2022 · VINYLE',img:['dw02b','dw02a'],tr:[['A1','Solidwood','Evolution Of Dreams'],['A2','Sans Sucre','The Sea Banquet'],['B1','Groenogen & Soyouz','Liquid Warming'],['B2','Human Logo','Scuba Disco']],rpm:45},
- {vc:'52,30,120',vg:'160,128,240',bpm:[128,124,132,118],c:'DW03',t:'Keepers Of The Ruins',s:'EMI ÖMAR & SANS SUCRE · MARS 2023 · VINYLE',img:['dw03b','dw03a'],tr:[['A1','Emi Ömar','????'],['A2','Emi Ömar','Aquaboulevard'],['B1','Sans Sucre','The Living Wreck'],['B2','Sans Sucre','The Riddle']],rpm:33},
- {vc:'40,110,90',vg:'217,242,92',bpm:[116,120,126,134],c:'DW04',t:'The Bell On Ice',s:'AKYKI · JUIN 2024 · NUMÉRIQUE',img:['dw04a','dw04b'],tr:[['A1','Akyki','One Hundred Years'],['A2','Akyki','Salted Suite'],['B1','Akyki','The Bell On Ice'],['B2','Akyki','River Denizens']],rpm:33}];
+ {vc:'120,72,30',vg:'224,181,123',bpm:[124,118,128,112],c:'DW01',t:'The First Dive',s:'SANS SUCRE · MAI 2021 · NUMÉRIQUE',img:['dw01a','dw01b'],tr:[['A1','Sans Sucre','Tetrodoxin'],['A2','Sans Sucre','Aqualung'],['B1','Sans Sucre','Sequential Hermaphrodism'],['B2','Sans Sucre','Ampullae of Lorenzini']],rpm:45},
+ {vc:'20,70,110',vg:'158,211,230',bpm:[122,126,130,120],c:'DW02',t:'Synchronized Hunting',s:'VARIOUS ARTISTS · AOÛT 2022 · VINYLE + NUMÉRIQUE',img:['dw02b','dw02a'],tr:[['A1','Solidwood','Evolution Of Dreams'],['A2','Sans Sucre','The Sea Banquet'],['B1','Groenogen & Soyouz','Liquid Warming'],['B2','Human Logo','Scuba Disco']],rpm:45},
+ {vc:'52,30,120',vg:'160,128,240',bpm:[128,124,132,118],c:'DW03',t:'Keepers Of The Ruins',s:'EMI ÖMAR & SANS SUCRE · MARS 2023 · VINYLE + NUMÉRIQUE',img:['dw03b','dw03a'],tr:[['A1','Emi Ömar','????'],['A2','Emi Ömar','Aquaboulevard'],['B1','Sans Sucre','The Living Wreck'],['B2','Sans Sucre','The Riddle']],rpm:33},
+ {vc:'40,110,90',vg:'217,242,92',bpm:[116,120,126,134],c:'DW04',t:'The Bell On Ice',s:'AKYKI · JUIN 2024 · VINYLE + NUMÉRIQUE',img:['dw04a','dw04b'],tr:[['A1','Akyki','One Hundred Years'],['A2','Akyki','Salted Suite'],['B1','Akyki','The Bell On Ice'],['B2','Akyki','River Denizens']],rpm:33}];
 let R=0, face='a', TR=0;
 const pos=[[28,32],[74,24],[66,64],[32,74]];
 function renderRel(){ $('#rel').innerHTML=releases.map((r,i)=>`<button class="${i===R?'on':''}" data-i="${i}"><span class="c">${r.c}</span><span class="t">${r.t}</span><span class="s">${r.s}</span></button>`).join(''); $$('#rel button').forEach(b=>b.onclick=()=>{ const dk=$('#deck'); const r=dk.getBoundingClientRect(); if(r.top>innerHeight*.55||r.bottom<80) dk.scrollIntoView({behavior:'smooth',block:'center'});
@@ -2263,10 +2269,11 @@ disc.addEventListener('click',toggle); $('#playBtn').addEventListener('click',to
 $('#player').addEventListener('click',toggle); $('#player').style.cursor='pointer';
 /* clip The Diver : s'ouvre en grand sur la page, sans quitter le site */
 const CLIP_ID='u49DtNQgnLs';
-$('#diver').onclick=()=>{ if(typeof amb!=='undefined'&&amb){ wasAmb=false; stopAmb(); sndUI(); } if(playing) pause(true); window.dwStopAll&&window.dwStopAll();
-  const m=document.createElement('div'); m.className='clipBox'; m.innerHTML=`<div class="clipIn"><button class="clipX" aria-label="Fermer le clip">✕</button><iframe src="https://www.youtube-nocookie.com/embed/${CLIP_ID}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="Sans Sucre · The Diver (clip)" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><p>Sans Sucre · <b>The Diver</b> · réalisé par @planet.bich</p></div>`;
+function openClip(id,cap,title){ if(typeof amb!=='undefined'&&amb){ wasAmb=false; stopAmb(); sndUI(); } if(playing) pause(true); window.dwStopAll&&window.dwStopAll();
+  const m=document.createElement('div'); m.className='clipBox'; m.innerHTML=`<div class="clipIn"><button class="clipX" aria-label="Fermer le clip">✕</button><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="${title}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><p>${cap}</p></div>`;
   const close=()=>{ m.classList.remove('on'); setTimeout(()=>m.remove(),300); document.removeEventListener('keydown',esc); }; const esc=e=>{ if(e.key==='Escape') close(); };
-  m.onclick=e=>{ if(e.target===m||e.target.closest('.clipX')) close(); }; document.addEventListener('keydown',esc); document.body.appendChild(m); requestAnimationFrame(()=>m.classList.add('on')); };
+  m.onclick=e=>{ if(e.target===m||e.target.closest('.clipX')) close(); }; document.addEventListener('keydown',esc); document.body.appendChild(m); requestAnimationFrame(()=>m.classList.add('on')); }
+$('#diver').onclick=()=>openClip(CLIP_ID,'Sans Sucre · <b>The Diver</b> · réalisé par @planet.bich','Sans Sucre · The Diver (clip)');
 /* ambiance sous-marine : grondement, bulles, chants lointains, sonar dans les abysses */
 let amb=null;
 function impulse(sec,decay){ const len=AC.sampleRate*sec, b=AC.createBuffer(2,len,AC.sampleRate); for(let c=0;c<2;c++){ const d=b.getChannelData(c); for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,decay); } return b; }
@@ -2412,7 +2419,7 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-book]'); 
     else { if(playing) pause(true); if(typeof amb!=='undefined'&&amb){ stopAmb(); setTimeout(sndUI,0); } mixUI(k); const u=MIX[c.k]; playSrc('mix-'+c.k,u||MIX_DEF,'mix:'+k,()=>{ mixOff(); fToast('Lecture impossible ici, réessaie dans un instant'); }); fToast(IOS&&!LOCAL['mix-'+c.k]?'Sur iPhone : touche ▶ dans le lecteur en bas':(u?'Mix de '+c.n+' en lecture':'Mix de '+c.n+' à venir : un son du label en attendant')); } }
   if(e.target.closest('#bookX')) $('#book').classList.remove('open'); });
 addEventListener('keydown',e=>{ if(e.key==='Escape') $('#book').classList.remove('open'); });
-$('#mixRow').innerHTML=crew.map((c,i)=>`<button data-mix="${i}" aria-pressed="false"><span class="mw"><i class="w1"></i><i class="w2"></i><i class="w3"></i><span class="ring"></span><span class="mp"><img decoding="async" src="img/${c.k}.webp" alt=""><b class="pl"></b></span></span><span class="mn">${c.n}</span><span class="eq"><i></i><i></i><i></i><i></i><i></i></span><small>${i===1?'LIVE':'MIX 60\''}</small></button>`).join('');
+$('#mixRow').innerHTML=crew.map((c,i)=>`<button data-mix="${i}" aria-pressed="false"><span class="mw"><i class="w1"></i><i class="w2"></i><i class="w3"></i><span class="ring"></span><span class="mp"><img decoding="async" src="img/${c.k}.webp" alt=""><b class="pl"></b></span></span><span class="mn">${c.n}</span><span class="eq"><i></i><i></i><i></i><i></i><i></i></span><small>MIX</small></button>`).join('');
 
 /* Photo du hero : mouvement organique piloté en JS (pas de saut au survol) */
 (()=>{const fp=document.getElementById('fp');if(!fp||matchMedia('(prefers-reduced-motion: reduce), (hover: none), (pointer: coarse), (max-width: 900px)').matches)return;
@@ -2465,7 +2472,7 @@ if(TOUCH_AUDIO){ document.documentElement.classList.add('touchAudio'); if(/[?&]v
   /* allumer / éteindre un lecteur : appelé par SoundCloud quand il prévient, ou par nous quand on voit le doigt toucher */
   /* arrêt sûr : on demande la pause à SoundCloud, et si on n'est pas sûr qu'il écoute, on recharge son lecteur caché */
   function hardStop(g){ try{ g.wd&&g.wd.pause(); }catch(_){} gOff(g,'stop'); if(g.f&&(!g.ev||g.row)){ g.f.remove(); g.f=null; g.wd=null; arm(g); } }
-  function gOn(g,src){ if(g.on){ if(src==='sc'&&g.h.play) g.h.play(g.wd); return; } G.forEach(o=>{ if(o!==g&&o.on) hardStop(o); }); g.on=true; cur=g; g.t0=Date.now(); g.base=g.pos||0;
+  function gOn(g,src){ if(g.on){ if(src==='sc'&&g.h.play) g.h.play(g.wd); return; } G.forEach(o=>{ if(o!==g&&o.on) hardStop(o); }); window.dwYtStop&&window.dwYtStop(); g.on=true; cur=g; g.t0=Date.now(); g.base=g.pos||0;
     if(amb){ wasAmb=true; stopAmb(); sndUI(); } g.h.play&&g.h.play(g.wd); log('▶ '+src); }
   function gOff(g,src){ if(!g.on) return; g.on=false; if(cur===g) cur=null; g.pos=g.base+(Date.now()-g.t0)/1000; g.h.stop&&g.h.stop(); log('❚❚ '+src); }
   function bindG(g){ scApi().then(()=>{ const wd=SC.Widget(g.f), E=SC.Widget.Events; g.wd=wd; log('api ok');
@@ -2555,6 +2562,22 @@ if(TOUCH_AUDIO){ document.documentElement.classList.add('touchAudio'); if(/[?&]v
       stop:()=>{ lb.textContent='▶ ÉCOUTER'; pl.classList.remove('playing'); },
       prog:t=>{ if(dur){ bar.style.width=Math.min(100,t/dur*100)+'%'; tm.textContent=fmt(t)+' / '+fmt(dur); } else { tm.textContent=fmt(t); bar.style.width=Math.min(100,t/300*100)+'%'; } } });
     io.observe(h); });
+  /* Inspirations : morceaux YouTube joués directement sur la planche. Un petit lecteur YouTube invisible est posé sous le bouton Écouter (même principe que SoundCloud) : un toucher et le son part, sans quitter la page ni ouvrir de vidéo. */
+  (()=>{ const hits=$$('.ytHit'); if(!hits.length) return; const P=[];
+   const ytApi=()=>new Promise(res=>{ if(window.YT&&YT.Player) return res(); const prev=window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady=()=>{ prev&&prev(); res(); }; if(!document.querySelector('script[src*="youtube.com/iframe_api"]')){ const s=document.createElement('script'); s.src='https://www.youtube.com/iframe_api'; document.head.appendChild(s); } });
+   const place=pl=>{ const h=pl.querySelector('.ytHit'), b=pl.querySelector('.insYt'); if(!h||!b) return; const r=pl.getBoundingClientRect(), q=b.getBoundingClientRect(); if(!q.width) return; h.style.left=(q.left-r.left)+'px'; h.style.top=(q.top-r.top)+'px'; h.style.width=q.width+'px'; h.style.height=q.height+'px'; };
+   window.dwYtStop=ex=>P.forEach(o=>{ if(o!==ex&&o.on){ try{ o.p.pauseVideo(); }catch(_){} } });
+   const prevStop=window.dwStopAll; window.dwStopAll=()=>{ prevStop&&prevStop(); window.dwYtStop(); };
+   hits.forEach(h=>{ const pl=h.closest('.insPl'), lb=pl.querySelector('.insYt .lbl'), bar=pl.querySelector('.insBar i'), tm=pl.querySelector('.insTime'); const o={on:false,p:null,t:null}; P.push(o);
+     const inner=document.createElement('div'); h.appendChild(inner);
+     const ui=on=>{ o.on=on; lb.textContent=on?'❚❚ PAUSE':'▶ ÉCOUTER'; pl.classList.toggle('playing',on); clearInterval(o.t); if(on) o.t=setInterval(()=>{ try{ const c=o.p.getCurrentTime(), d=o.p.getDuration(); if(d){ bar.style.width=Math.min(100,c/d*100)+'%'; tm.textContent=fmt(c)+' / '+fmt(d); } }catch(_){} },500); };
+     const load=()=>ytApi().then(()=>{ if(o.p) return; o.p=new YT.Player(inner,{width:356,height:200,videoId:h.dataset.yt,playerVars:{playsinline:1,controls:0,rel:0,modestbranding:1,disablekb:1,fs:0,iv_load_policy:3},events:{onStateChange:e=>{
+         if(e.data===1){ G.forEach(x=>{ if(x.on) hardStop(x); }); window.dwYtStop(o); if(typeof playing!=='undefined'&&playing) pause(true); if(typeof amb!=='undefined'&&amb){ wasAmb=true; stopAmb(); sndUI(); } ui(true); }
+         else if(e.data===2||e.data===0){ ui(false); if(e.data===0){ bar.style.width='0%'; tm.textContent='00:00'; } } }}}); });
+     new IntersectionObserver((es,io)=>es.forEach(e=>{ if(e.isIntersecting){ load(); io.disconnect(); } }),{rootMargin:'700px 0px'}).observe(pl);
+     const inn=pl.querySelector('.insIn'); inn.addEventListener('transitionend',()=>place(pl)); pl.addEventListener('mouseenter',()=>setTimeout(()=>place(pl),800)); pl.addEventListener('click',()=>setTimeout(()=>place(pl),800)); setTimeout(()=>place(pl),1000); });
+   addEventListener('resize',()=>$$('.insPl').forEach(place));
+  })();
   /* Seacast : notre journal de bord, chaque épisode se lance d'un toucher */
   $$('#seaList .ep').forEach((ep,i)=>{ const g=ghost(ep,SEA_URL,i,{ play:()=>seaUI(i), stop:()=>{ if(!G.some(o=>o.on&&o.sea)) seaOff(); } }); g.sea=true; io.observe(ep); });
 }
