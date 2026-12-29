@@ -1664,7 +1664,7 @@ img.sw2-baudroie.lino[data-old]{width:min(35.2vw,512px)!important;left:3%!import
 
 .big img[src*="brume"],.thumbs img[src*="brume"]{object-position:50% 30%}
 /* six planches sur ordi : le nom latin passe sur deux lignes au lieu d'être coupé */
-@media (min-width:901px){ .insPlates{grid-template-columns:repeat(3,minmax(0,1fr))!important;max-width:780px;margin-left:auto;margin-right:auto;gap:26px!important} }
+
 @media (min-width:901px){ .insLat{white-space:normal!important;overflow:visible!important;line-height:1.15!important;min-height:2.3em;display:flex;align-items:center;justify-content:center;text-align:center} }
 /* Sans Sucre : visage recadré et plus lisible, fou plus discret */
 .insRond img.ph[src*="sanssucre"]{object-position:72% 42%!important;transform:scale(1.35);transform-origin:68% 42%;filter:grayscale(1) sepia(.5) hue-rotate(185deg) saturate(3.2) contrast(1.25) brightness(.72)!important}
@@ -1674,6 +1674,28 @@ img.sw2-baudroie.lino[data-old]{width:min(35.2vw,512px)!important;left:3%!import
 #sheet .artKit span{flex-basis:100%;font:700 10px var(--mono);letter-spacing:.16em;color:var(--lagon);opacity:.85}
 #sheet .artKit a{font:700 11px var(--mono);letter-spacing:.08em;text-decoration:none;color:var(--nuit);background:var(--ecume);border-radius:999px;padding:9px 14px}
 #sheet .artKit a:hover{background:var(--plancton)}
+
+/* planches desktop : format paysage, 3 par ligne sur toute la largeur */
+@media (min-width:901px){
+ .insPlates{grid-template-columns:repeat(3,minmax(0,1fr))!important;max-width:none!important;gap:clamp(20px,2vw,32px)!important}
+ .insF{display:grid!important;grid-template-columns:40% 1fr;grid-template-rows:auto 1fr;column-gap:clamp(14px,1.4vw,22px);align-items:center;padding:20px 22px 26px!important;min-height:0!important}
+ .insHd{grid-column:1/-1}
+ .insImg{grid-column:1;grid-row:2;margin:16px 0 0!important}
+ .insRond{width:100%!important}
+ .insTx{grid-column:2;grid-row:2;margin-top:16px;align-items:flex-start!important;text-align:left}
+ .insLat{text-align:left!important;white-space:normal!important;font-size:clamp(15px,1.25vw,19px)!important;line-height:1.15!important;overflow:visible!important}
+ .insAu{text-align:left!important}
+ .insTune{margin-top:14px!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;text-align:left!important;gap:9px!important;padding-right:34px!important}
+ .insTune div{text-align:left!important}
+ .insB{padding:20px 24px!important}
+ .insB .insQ{-webkit-line-clamp:3!important;display:-webkit-box!important;-webkit-box-orient:vertical;overflow:hidden}
+}
+@media (min-width:901px) and (max-width:1279px){
+ .insF{grid-template-columns:32% 1fr;padding:18px 18px 22px!important}
+ .insTune{font-size:12px!important;padding-right:30px!important}
+ .insTune div,.insTune b,.insTune span{white-space:normal!important;min-width:0}
+ .insLat{font-size:15px!important}
+}
 </style>
 </head>
 <body>
