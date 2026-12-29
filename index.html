@@ -1088,6 +1088,12 @@ a.tkBtn{text-decoration:none!important}
  .pGrid b{font-size:17px}
 }
 
+
+/* prochaine date : affiche dans le talon + affiche mise en avant dans le banc */
+.bank-track figure.nextAff img{box-shadow:0 0 0 3px var(--plancton),0 0 34px rgba(217,242,92,.45),0 20px 40px rgba(0,0,0,.45)}
+.bank-track figure.nextAff figcaption{background:var(--plancton);color:var(--nuit)}
+.bank-track figure.nextAff::before{content:'';position:absolute;right:-6px;top:-6px;z-index:2;width:12px;height:12px;border-radius:50%;background:var(--plancton);box-shadow:0 0 0 0 rgba(217,242,92,.7);animation:npPing2 2.2s ease-out infinite}
+@keyframes npPing2{0%{box-shadow:0 0 0 0 rgba(217,242,92,.7)}100%{box-shadow:0 0 0 14px rgba(217,242,92,0)}}
 /* bouteille lancée */
 .form.sent .sentMsg{display:flex!important;flex-direction:column;align-items:center;text-align:center;padding:10px 10px 6px}
 .sentMsg .sea{width:min(360px,100%);height:auto;margin-bottom:6px;overflow:hidden}
@@ -1696,6 +1702,28 @@ img.sw2-baudroie.lino[data-old]{width:min(35.2vw,512px)!important;left:3%!import
  .insTune div,.insTune b,.insTune span{white-space:normal!important;min-width:0}
  .insLat{font-size:15px!important}
 }
+
+/* prochaine date : l'affiche entière dans la carte, à gauche des infos */
+.pBody{display:grid;grid-template-columns:minmax(0,42%) 1fr;gap:22px;align-items:start;padding:22px 26px 0}
+.pBody .pInfo{min-width:0}
+.pBody .pInfo .pRoute,.pBody .pInfo .pGrid{padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important}
+.pBody .pInfo .pRoute{padding-top:0!important}
+.pVis{position:relative;display:block;border-radius:8px;overflow:hidden;box-shadow:0 12px 26px rgba(18,26,74,.28);transform:rotate(-1.5deg);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.pVis img{display:block;width:100%;height:auto}
+.pVis span{position:absolute;right:8px;bottom:8px;font:700 9px var(--mono);letter-spacing:.12em;color:var(--nuit);background:var(--plancton);padding:5px 8px;border-radius:999px;opacity:0;transition:opacity .3s}
+@media (hover:hover){.pVis:hover{transform:rotate(0) scale(1.03)}.pVis:hover span{opacity:1}}
+@media (hover:none){.pVis span{opacity:1}}
+.pass.hasAff .pRoute{display:block!important}
+.pass.hasAff .pRoute .pLine{display:none!important}
+.pass.hasAff .pRoute>div:first-child{display:none!important}
+.pass.hasAff .pDest{text-align:left!important;align-items:flex-start!important}
+.pass.hasAff .pGrid{grid-template-columns:1fr 1fr!important;border-top:1px solid rgba(29,47,140,.18);margin-top:14px!important;padding-top:14px!important}
+.pass.hasAff .pGrid>div:nth-child(2){grid-column:1/-1;order:3}
+.pass.hasAff .pGrid>div:nth-child(1){grid-column:1/-1;order:0}.pass.hasAff .pGrid>div:nth-child(3){order:1}.pass.hasAff .pGrid>div:nth-child(4){order:2}
+@media (min-width:901px){ .soiTop:has(.pass.hasAff){grid-template-columns:minmax(380px,1fr) minmax(0,720px)!important;gap:clamp(36px,4vw,64px)!important;max-width:100%!important} .pass.hasAff{max-width:none!important} .pass.hasAff .pBody{padding:26px 32px 4px;gap:30px;grid-template-columns:minmax(0,40%) 1fr} .pass.hasAff .pStub{padding:18px 32px!important} }
+@media (min-width:901px) and (max-width:1379px){ .soiTop:has(.pass.hasAff){grid-template-columns:1fr!important;gap:30px!important} .soiTop:has(.pass.hasAff) .pass{max-width:760px!important} }
+@media (max-width:560px){ .pBody{grid-template-columns:1fr;padding:18px 18px 0} .pVis{transform:none;max-width:260px;margin:0 auto} }
+
 </style>
 </head>
 <body>
@@ -2160,7 +2188,8 @@ function renderSoirees(list){
  if(next.billetterie){ if(stub) stub.textContent='La billetterie est ouverte.'; const a=document.createElement('a'); a.className='btn tkBtn'; a.href=next.billetterie; a.target='_blank'; a.rel='noopener'; a.textContent='Prendre sa place →'; ab.replaceWith(a); }
  else if(next.entree){ if(stub) stub.textContent=next.entree+', on paye sur place. Pas de résa, on vient comme on est.'; const a=document.createElement('a'); a.className='btn tkBtn'; a.href='https://www.instagram.com/distantwatersrecords/'; a.target='_blank'; a.rel='noopener'; a.textContent='Voir l\'annonce →'; ab.replaceWith(a); }
  else if(stub) stub.textContent='Billetterie bientôt ouverte. On vous prévient ?';
- if(next.affiche){ const f=document.createElement('figure'); f.className='next'; f.innerHTML=`<img decoding="async" src="${src(next.affiche)}" alt="Affiche ${next.titre||''}"><figcaption>Prochaine · ${dCourt(next.date)} · <span>${next.lieu}</span></figcaption>${next.credit?`<div class="credit">${next.credit}</div>`:''}`; bank.prepend(f); }
+ if(next.affiche&&!document.querySelector('#pass .pBody')){ const pm=document.querySelector('#pass .pMain'), rt=pm&&pm.querySelector('.pRoute'), gr=pm&&pm.querySelector('.pGrid'); if(rt&&gr){ const body=document.createElement('div'); body.className='pBody'; const v=document.createElement('a'); v.className='pVis'; v.href=src(next.affiche); v.target='_blank'; v.rel='noopener'; v.setAttribute('aria-label','Voir l\'affiche en grand'); v.innerHTML=`<img decoding="async" src="${src(next.affiche)}" alt="Affiche ${next.titre||''} ${dCourt(next.date)}"><span>VOIR L'AFFICHE ↗</span>`; const info=document.createElement('div'); info.className='pInfo'; rt.before(body); body.append(v,info); info.append(rt,gr); document.querySelector('#pass').classList.add('hasAff'); } }
+ if(next.affiche){ const f=document.createElement('figure'); f.className='nextAff'; f.innerHTML=`<img decoding="async" src="${src(next.affiche)}" alt="Affiche ${next.titre||''}"><figcaption>Prochaine · ${dCourt(next.date)} · <span>${next.lieu}</span></figcaption>${next.credit?`<div class="credit">${next.credit}</div>`:''}`; bank.prepend(f); }
 }
 fetch('content/soirees.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>renderSoirees((d.soirees||[]).map(p=>({...p,lieu:(/^Autre lieu/.test(p.lieu||'')?(p.autre_lieu||''):p.lieu)})))).catch(()=>{});
 let drag=false,sx=0,sl=0,hold=0;
