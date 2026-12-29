@@ -1662,11 +1662,13 @@ img.sw2-baudroie.lino[data-old]{width:min(35.2vw,512px)!important;left:3%!import
  .insTune div>span{white-space:nowrap;letter-spacing:.06em!important;margin-top:2px}
 }
 
-.big img[src*="brume"],.thumbs img[src*="brume"]{object-position:50% 22%}
+.big img[src*="brume"],.thumbs img[src*="brume"]{object-position:50% 30%}
 /* six planches sur ordi : le nom latin passe sur deux lignes au lieu d'être coupé */
+@media (min-width:901px){ .insPlates{grid-template-columns:repeat(3,minmax(0,1fr))!important;max-width:780px;margin-left:auto;margin-right:auto;gap:26px!important} }
 @media (min-width:901px){ .insLat{white-space:normal!important;overflow:visible!important;line-height:1.15!important;min-height:2.3em;display:flex;align-items:center;justify-content:center;text-align:center} }
 /* Sans Sucre : visage recadré et plus lisible, fou plus discret */
 .insRond img.ph[src*="sanssucre"]{object-position:72% 42%!important;transform:scale(1.35);transform-origin:68% 42%;filter:grayscale(1) sepia(.5) hue-rotate(185deg) saturate(3.2) contrast(1.25) brightness(.72)!important}
+.insRond img.ph[src*="brume"]{object-position:55% 35%!important;filter:grayscale(1) sepia(.5) hue-rotate(185deg) saturate(3.2) contrast(1.35) brightness(.6)!important}
 .insRond img.an[src*="fou"]{opacity:.38!important;object-position:70% 20%;transform:scale(1.5)!important;transform-origin:70% 15%}
 .sheet .artKit,#sheet .artKit{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0 4px}
 #sheet .artKit span{flex-basis:100%;font:700 10px var(--mono);letter-spacing:.16em;color:var(--lagon);opacity:.85}
@@ -2128,12 +2130,13 @@ function renderSoirees(list){
  bank.innerHTML=html+html+html;
  if(!next) return;
  const num=(next.titre||'').match(/\d+/);
- const pill=document.querySelector('.nextPill>span'); if(pill) pill.innerHTML=`Prochaine plongée · ${dCourt(next.date)} · ${next.lieu}<span class="npMore"> · ${next.billetterie?'Prendre sa place':'Infos'}</span> →`;
+ const pill=document.querySelector('.nextPill>span'); if(pill) pill.innerHTML=`Prochaine plongée · ${dCourt(next.date)} · ${next.lieu}<span class="npMore"> · ${next.billetterie?'Prendre sa place':(next.entree||'Infos')}</span> →`;
  const band=document.querySelectorAll('#pass .pBand span'); if(band[0]) band[0].textContent='DISTANT WATERS · '+(next.titre?next.titre.toUpperCase():'LIGNE ODYSSEA'); if(band[2]) band[2].textContent='N° '+(num?num[0]:'··');
  const dest=document.querySelector('#pass .pDest'); if(dest){dest.querySelector('strong').textContent=next.lieu; dest.querySelector('em').textContent=next.titre||'Le fond';}
  const g=[...document.querySelectorAll('#pass .pGrid b')]; if(g.length>=4){g[0].textContent=dLong(next.date); g[1].textContent=(Array.isArray(next.lineup)?next.lineup.filter(Boolean).join(', '):next.lineup)||'En préparation'; g[2].textContent=next.descente||'23 h 30'; g[3].textContent=next.remontee||'6 h';}
  const stub=document.querySelector('#pass .pStub p'); const ab=$('#alertBtn');
  if(next.billetterie){ if(stub) stub.textContent='La billetterie est ouverte.'; const a=document.createElement('a'); a.className='btn tkBtn'; a.href=next.billetterie; a.target='_blank'; a.rel='noopener'; a.textContent='Prendre sa place →'; ab.replaceWith(a); }
+ else if(next.entree){ if(stub) stub.textContent=next.entree+', on paye sur place. Pas de résa, on vient comme on est.'; const a=document.createElement('a'); a.className='btn tkBtn'; a.href='https://www.instagram.com/distantwatersrecords/'; a.target='_blank'; a.rel='noopener'; a.textContent='Voir l\'annonce →'; ab.replaceWith(a); }
  else if(stub) stub.textContent='Billetterie bientôt ouverte. On vous prévient ?';
  if(next.affiche){ const f=document.createElement('figure'); f.className='next'; f.innerHTML=`<img decoding="async" src="${src(next.affiche)}" alt="Affiche ${next.titre||''}"><figcaption>Prochaine · ${dCourt(next.date)} · <span>${next.lieu}</span></figcaption>${next.credit?`<div class="credit">${next.credit}</div>`:''}`; bank.prepend(f); }
 }

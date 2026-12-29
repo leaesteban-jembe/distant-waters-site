@@ -519,6 +519,24 @@
       "affiche": "img/p1809.webp",
       "credit": "Team label",
       "autre_lieu": ""
+    },
+    {
+      "titre": "Premier plongeon",
+      "date": "2027-01-15",
+      "date_affichee": "",
+      "lieu": "Ohm Town",
+      "lineup": [
+        "Hanna & Robbie (live)",
+        "Brume",
+        "Jpeg"
+      ],
+      "descente": "21 h",
+      "remontee": "3 h",
+      "billetterie": "",
+      "entree": "Prix libre",
+      "affiche": "img/p2701.webp",
+      "credit": "Team label",
+      "autre_lieu": ""
     }
   ]
 }
