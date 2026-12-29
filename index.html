@@ -1198,7 +1198,9 @@ section.palier{overflow:visible!important;overflow-x:clip!important;overflow-y:v
 .bank{width:100vw;position:relative;left:50%;margin-left:-50vw!important;max-width:none!important}
 .bank-track{padding-left:0!important;padding-right:0!important;-webkit-mask-image:none!important;mask-image:none!important}
 
-#bank figure:first-child{margin-left:22px}
+#bank figure:first-child{margin-left:max(28px,calc((100vw - 1180px) / 2 + 8px))}
+#bank.bank-track{gap:44px}
+@media (max-width:900px){#bank.bank-track{gap:30px}}
 
 @media (hover:none){ .playBtn,.playBtn:hover,.playBtn:active,.playBtn:focus{transform:translateX(-50%)!important} }
 #blips button{z-index:1}.deckWrap .playBtn{z-index:5}
