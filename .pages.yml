@@ -65,6 +65,10 @@ content:
             label: Lien de la billetterie
             type: string
             description: "Copie-colle le lien complet (Shotgun, RA, Dice…), en commençant par https://. Le bouton « Prendre sa place » apparaît tout seul sur le site."
+          - name: annonce
+            label: Lien de l'annonce (post Instagram)
+            type: string
+            description: "Le bouton « Voir l'annonce » pointe dessus quand il n'y a pas de billetterie."
           - name: entree
             label: Entrée (si pas de billetterie)
             type: string
