@@ -1752,6 +1752,9 @@ img.sw2-baudroie.lino[data-old]{width:min(35.2vw,512px)!important;left:3%!import
 .insBar b{position:absolute;top:50%;left:0;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:var(--plancton);box-shadow:0 0 0 4px rgba(217,242,92,.2);transition:transform .2s}
 .insBar.drag b,.insBar:focus-visible b{transform:scale(1.3)}
 @media (hover:hover){.insBar:hover b{transform:scale(1.25)}}
+
+/* la barre qui s'ouvre sous un son ne doit pas faire sauter la page */
+#seaList,#seaList *,#rel,#rel *,.mixes,.mixes *{overflow-anchor:none}
 </style>
 </head>
 <body>
