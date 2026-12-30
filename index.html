@@ -2170,6 +2170,8 @@ $('#scrim').onclick=closeSheet; addEventListener('keydown',e=>{ if(e.key==='Esca
 /* épisodes : numéro, artiste, collectif, date de sortie (jj.mm.aaaa, à compléter) */
 const SEA=[['07','Bigraf','La Récré','2024'],['06','Thysme','Nancaire','2024'],['05','Brume','Discrete Society','2023'],['04','Jpeg','Distant Waters','2023'],['03','Piedcheveu','','2022'],['02','Tonini','','2021'],['01','Vic','Distant Waters','2021']];
 const SEA_URL='distantwaters/sets/seacast-serie';
+/* un lien par épisode : le lecteur caché d'un morceau seul tombe pile sous le bouton, partout dans la ligne */
+const SEA_TRK=['distantwaters/seacast-07-bigraf-la-recre','distantwaters/poddy-dw-thysme-v1000','distantwaters/pod-brume','distantwaters/seacast-04-jpeg-distant-waters','distantwaters/seacast-03-piedcheuveu','distantwaters/seacast-02-tonini-global-charming','distantwaters/seacast-01-vic-distant-waters'];
 $('#seaList').innerHTML=SEA.map(([n,a,c,d],i)=>`<li><button type="button" class="ep" data-i="${i}" aria-pressed="false"><span class="no">${n}</span><span class="who"><b>${a}</b>${c||d?`<small>${[c,d].filter(Boolean).join(' / ')}</small>`:''}</span><span class="pb" aria-hidden="true"></span></button></li>`).join('');
 function seaUI(k){ $$('.ep').forEach((x,j)=>{ x.classList.toggle('on',j===k); x.setAttribute('aria-pressed',j===k); }); }
 function seaOff(){ $$('.ep').forEach(x=>{ x.classList.remove('on'); x.setAttribute('aria-pressed','false'); }); }
@@ -2705,7 +2707,7 @@ if(TOUCH_AUDIO){ document.documentElement.classList.add('touchAudio'); if(/[?&]v
    addEventListener('resize',()=>$$('.insPl').forEach(place));
   })();
   /* Seacast : notre journal de bord, chaque épisode se lance d'un toucher */
-  $$('#seaList .ep').forEach((ep,i)=>{ const g=ghost(ep,SEA_URL,i,{ play:wd=>{ seaUI(i); seaNow.at(ep); seaNow.open(g,'Seacast '+SEA[i][0]+' / '+SEA[i][1],wd); }, stop:()=>{ if(!G.some(o=>o.on&&o.sea)){ seaOff(); seaNow.close(g); } }, prog:t=>seaNow.prog(g,t) }); g.sea=true; io.observe(ep); });
+  $$('#seaList .ep').forEach((ep,i)=>{ const g=ghost(ep,SEA_TRK[i]||SEA_URL,SEA_TRK[i]?0:i,{ play:wd=>{ seaUI(i); seaNow.at(ep); seaNow.open(g,'Seacast '+SEA[i][0]+' / '+SEA[i][1],wd); }, stop:()=>{ if(!G.some(o=>o.on&&o.sea)){ seaOff(); seaNow.close(g); } }, prog:t=>seaNow.prog(g,t) }); g.sea=true; io.observe(ep); });
 }
 </script>
 </body>
