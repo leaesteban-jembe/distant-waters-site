@@ -2435,7 +2435,7 @@ sndUI();
 
 /* ---------- contact ---------- */
 $$('.buoy').forEach(b=>b.onclick=()=>{ $$('.buoy').forEach(x=>x.classList.toggle('on',x===b)); $$('.form .opt').forEach(o=>o.classList.toggle('show',o.dataset.for===b.dataset.s)); });
-const netSend=f=>{ if(location.protocol==='file:') return Promise.resolve(); return fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()}); };
+const netSend=f=>{ if(location.protocol==='file:') return Promise.resolve(); return fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()}).then(r=>{ if(!r.ok) throw new Error(r.status); return r; }); };
 $('#form').onsubmit=e=>{ e.preventDefault(); const ch=($('.buoy.on')||{}).dataset; $('#form [name=canal]').value=(ch||{}).s||'booking'; netSend($('#form')).catch(()=>fToast('Oups, la bouteille n\'est pas partie. Écrivez-nous à distant.waters.music@gmail.com')); $('#sentCh').textContent=({booking:'BOOKING',presse:'PRESSE',demo:'DÉMO'})[(ch||{}).s||'booking']; const nm=$('#form input').value.trim(); $('#sentName').textContent=nm?nm.split(' ')[0]+' !':'!'; $('#form').classList.add('sent'); setTimeout(()=>$('#form .fields').classList.add('gone'),900); };
 $('#again').onclick=()=>{ $('#form').classList.remove('sent'); $('#form .fields').classList.remove('gone'); $('#form').reset(); };
 
