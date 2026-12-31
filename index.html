@@ -1727,13 +1727,11 @@ img.sw2-baudroie.lino[data-old]{width:min(35.2vw,512px)!important;left:3%!import
 
 /* barre d'avance du mix en cours */
 .mixNow{max-width:560px;margin:0 auto;text-align:left;height:0;opacity:0;overflow:hidden;transform:translateY(-6px);transition:height .45s cubic-bezier(.2,.8,.2,1),opacity .35s,transform .45s,margin .45s}
-.mixNow.on{height:84px;opacity:1;transform:none;margin-top:30px}
+.mixNow.on{height:60px;opacity:1;transform:none;margin-top:30px}
 .mnTop{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}
 .mnN{font:600 15px var(--sans);color:var(--plancton)}
 .mnT{font:500 12px var(--mono);letter-spacing:.06em;color:var(--ecume);opacity:.85}
-.mnCtl{display:flex;align-items:center;gap:14px}
-.mnSk{flex:none;background:none;border:1px solid rgba(158,211,230,.35);color:var(--ecume);font:600 11px var(--mono);letter-spacing:.06em;padding:8px 11px;border-radius:999px;cursor:pointer;transition:border-color .25s,color .25s}
-@media (hover:hover){.mnSk:hover{border-color:var(--plancton);color:var(--plancton)}}
+.mnCtl{display:flex;align-items:center;gap:14px;padding:0 10px}
 .mnBar{position:relative;flex:1;height:22px;cursor:pointer;touch-action:none;outline:none}
 .mnBar::before{content:'';position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;border-radius:4px;background:rgba(158,211,230,.25)}
 .mnBar i{position:absolute;left:0;top:50%;height:4px;margin-top:-2px;border-radius:4px;background:var(--plancton);width:0}
@@ -1741,9 +1739,9 @@ img.sw2-baudroie.lino[data-old]{width:min(35.2vw,512px)!important;left:3%!import
 .mnBar.drag b,.mnBar:focus-visible b{transform:scale(1.3)}
 @media (hover:hover){.mnBar:hover b{transform:scale(1.25)}}
 .mixNow{box-sizing:border-box;width:100%}
-.mixNow.inl{max-width:none;margin:0;padding:0 18px 0 22px;transform:none}.mixNow.inl.on{height:74px;margin:2px 0 10px}.mixNow.inl .mnTop{margin-bottom:6px}.mixNow.inl .mnN{font-size:13px}
+.mixNow.inl{max-width:none;margin:0;padding:0 18px 0 22px;transform:none}.mixNow.inl.on{height:54px;margin:2px 0 10px}.mixNow.inl .mnTop{margin-bottom:6px}.mixNow.inl .mnN{font-size:13px}
 #seaList li .mixNow.inl{padding:0 14px}
-@media (max-width:600px){.mixNow{padding:0 10px}.mixNow.on{height:96px}.mnCtl{gap:10px}.mnSk{padding:7px 8px;font-size:10px}}
+@media (max-width:600px){.mixNow{padding:0 10px}.mixNow.on{height:60px}}
 
 /* planches : même curseur que les mixes */
 .insBar{position:relative;flex:1;height:20px!important;background:none!important;overflow:visible!important;cursor:pointer;touch-action:none;outline:none}
@@ -2646,9 +2644,9 @@ if(TOUCH_AUDIO){ document.documentElement.classList.add('touchAudio'); if(/[?&]v
     bar.addEventListener('pointercancel',()=>{ o.drag=false; bar.classList.remove('drag'); });
     bar.addEventListener('keydown',e=>{ const d=getDur(); if(!d) return; if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ e.preventDefault(); e.stopPropagation(); const r=Math.max(0,Math.min(1,getR()+(e.key==='ArrowRight'?15:-15)/d)); o.draw(r); onSeek(r); } });
     return o; };
-  /* barre d'avance du mix en cours (mixes et Seacast) : on clique ou on glisse pour avancer, ou on saute de 30 s */
+  /* barre d'avance du mix en cours (mixes et Seacast) : on clique ou on glisse pour avancer */
   const makeNow=(after,label)=>{ const box=document.createElement('div'); box.className='mixNow'; box.setAttribute('aria-hidden','true');
-    box.innerHTML=`<div class="mnTop"><span class="mnN">${label}</span><span class="mnT">00:00</span></div><div class="mnCtl"><button type="button" class="mnSk mnBk" aria-label="Reculer de 30 secondes">‹ 30 s</button><div class="mnBar" role="slider" tabindex="0" aria-label="Avancer dans le mix" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i><b></b></div><button type="button" class="mnSk mnFw" aria-label="Avancer de 30 secondes">30 s ›</button></div>`;
+    box.innerHTML=`<div class="mnTop"><span class="mnN">${label}</span><span class="mnT">00:00</span></div><div class="mnCtl"><div class="mnBar" role="slider" tabindex="0" aria-label="Avancer dans le mix" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i><b></b></div></div>`;
     after.insertAdjacentElement('afterend',box);
     const bar=box.querySelector('.mnBar'), fill=bar.querySelector('i'), knob=bar.querySelector('b'), tm=box.querySelector('.mnT'), nm=box.querySelector('.mnN'); let g=null, dur=0, drag=false;
     let st=0, fixed=0; const cur=()=>g?g.base+(g.on?(Date.now()-g.t0)/1000:0)-st:0;
@@ -2661,7 +2659,6 @@ if(TOUCH_AUDIO){ document.documentElement.classList.add('touchAudio'); if(/[?&]v
     bar.addEventListener('pointerup',e=>{ if(!drag) return; drag=false; bar.classList.remove('drag'); seek(at(e)); });
     bar.addEventListener('pointercancel',()=>{ drag=false; bar.classList.remove('drag'); });
     bar.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'){ e.preventDefault(); seek(cur()+15); } if(e.key==='ArrowLeft'){ e.preventDefault(); seek(cur()-15); } });
-    box.querySelector('.mnBk').onclick=()=>seek(cur()-30); box.querySelector('.mnFw').onclick=()=>seek(cur()+30);
     return { open(ng,name,wd,win){ const nst=(win&&win.st)||0, nfx=(win&&win.len)||0; if(g!==ng||nst!==st||nfx!==fixed){ g=ng; st=nst; fixed=nfx; dur=fixed; } nm.textContent=name; box.classList.add('on'); box.setAttribute('aria-hidden','false'); draw(Math.max(0,(g.pos||0)-st)); askDur(wd||g.wd); },
       close(og){ if(g!==og) return; box.classList.remove('on'); box.setAttribute('aria-hidden','true'); },
       at(el){ if(!el) return; box.classList.add('inl'); if(box.previousElementSibling!==el) el.insertAdjacentElement('afterend',box); },
